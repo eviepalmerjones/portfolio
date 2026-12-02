@@ -1,675 +1,851 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evie Palmer-Jones · Creative &amp; Event Support</title>
-<meta name="description" content="Portfolio of Evie Palmer-Jones, turning brands into communities through social strategy, content that connects, and events worth showing up for.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evie Palmer-Jones | Creative Portfolio</title>
+<meta name="description" content="Creative portfolio of Evie Palmer-Jones: social media, community and events.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Caveat:wght@500;700&family=Pinyon+Script&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Evie's own Canva portfolio, page for page, brought to life
+   IDEA: a desktop of patterned folders; each folder opens its own page
+   PICTURE: her exact pages over one continuous, drifting zebra print
+   COLOUR and TYPE: exactly as designed in Canva (zebra black, magenta, blush)
+   LAYOUT: one page per folder, 16:9 canvases stacked full width, projects as one spaced row of folders */
+:root{color-scheme:dark;--pink:#d890b0;--blush:#f3c2d8;--wine:#5a0a2c}
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;background:#000;color:#fff;font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* one continuous zebra, fixed to the screen, shows through every zebra page */
+#zebra{position:fixed;inset:-6%;z-index:1;pointer-events:none;background:url(img/zebra.webp) center/cover no-repeat;opacity:0;transition:opacity 2.4s ease;animation:drift 30s ease-in-out infinite alternate}
+body.ready #zebra{opacity:.26}
+@keyframes drift{from{transform:translate(-2%,-1.5%) scale(1.02)}to{transform:translate(2%,1.5%) scale(1.06)}}
+
+.view.leaving .base,.view.leaving .it,.view.leaving .ptab,.view.leaving .phead,.view.leaving .pnav,.view.leaving .dsk{opacity:0!important;transition:opacity .35s ease!important}
+.pg{position:relative;width:100%;aspect-ratio:16/9;background:var(--bg);overflow:hidden}
+.pg:not(.zb)::before{content:"";position:absolute;inset:0;background:var(--bg);z-index:1}
+.fadewrap{position:absolute;inset:0;z-index:2;will-change:opacity,transform}
+.base{position:absolute;inset:0;z-index:2;opacity:0;transform:translateY(2.5%);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.pg.in .base{opacity:1;transform:none}
+
+.it{position:absolute;z-index:3;display:block;transform:translate(var(--mx,0px),var(--py,0px)) rotate(var(--r));opacity:0;scale:.6;transition:opacity .7s ease calc(var(--d)*90ms + .25s),scale .9s cubic-bezier(.3,1.5,.5,1) calc(var(--d)*90ms + .25s),translate .45s cubic-bezier(.3,1.4,.5,1),rotate .45s cubic-bezier(.3,1.4,.5,1),filter .4s}
+.pg.in .it{opacity:1;scale:1}
+.it.coll{scale:1;translate:12% 0}
+.pg.in .it.coll{translate:0 0}
+.it.coll:hover,.it.photo:hover{scale:1.04;z-index:5;cursor:zoom-in;filter:drop-shadow(0 1.2vw 1.6vw rgba(0,0,0,.45))}
+.it.photo:hover{rotate:-2.5deg}
+.star img{animation:wobble 5s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1.3s)}
+.star:hover{rotate:30deg;scale:1.18}
+@keyframes wobble{from{rotate:-9deg}to{rotate:9deg}}
+.cut img{animation:bob 4.5s ease-in-out infinite;animation-delay:calc(var(--d)*-.8s)}
+.cut:hover{scale:1.12;rotate:-4deg}
+@keyframes bob{50%{translate:0 -6%}}
+.float img{animation:bob2 6s ease-in-out infinite}
+@keyframes bob2{50%{translate:0 -2.5%}}
+.twinkle img{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{scale:.8;opacity:.55}}
+.logo:hover img{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{40%{translate:0 -22%;scale:1.12}}
+.fold img{animation:bob 5s ease-in-out infinite;animation-delay:calc(var(--d)*-.7s)}
+.fold:hover,.fold:focus-visible{translate:0 -7%;rotate:-4deg;scale:1.08;filter:drop-shadow(0 1vw 1vw rgba(0,0,0,.6))}
+.btns{overflow:visible}
+.hot{position:absolute;top:0;height:100%;width:50%;border-radius:99px}
+.hot.l{left:0}.hot.r{right:0}
+.hot:hover{background:rgba(216,144,176,.22)}
+
+/* projects page: all five folders, evenly spaced */
+.pg.proj{aspect-ratio:auto;min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vw,70px);padding:clamp(30px,5vw,70px) clamp(20px,5vw,80px) clamp(50px,6vw,90px);background:#000}
+.phead{position:relative;z-index:2;width:min(64vw,980px);height:auto;opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ptabs{position:relative;z-index:2;width:100%;max-width:1500px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(22px,4.5vw,80px);align-items:start}
+.ptab{display:block;opacity:0;translate:0 40px;transition:opacity .7s ease calc(var(--d)*120ms + .3s),translate .8s cubic-bezier(.3,1.4,.5,1) calc(var(--d)*120ms + .3s),scale .4s cubic-bezier(.3,1.4,.5,1),filter .4s;position:relative}
+.ptab{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.pimg{width:100%;aspect-ratio:778/640;display:flex;justify-content:center;align-items:flex-start}
+.ptab .pimg img{height:auto}
+.plabel{margin-top:10px;min-height:2.5em;font-family:"Bodoni Moda",Didot,Georgia,serif;color:#d890b0;text-transform:uppercase;font-size:clamp(13px,1.35vw,21px);letter-spacing:.04em;line-height:1.2;text-align:center;text-wrap:balance}
+.pg.proj.in .phead{opacity:1;transform:none}
+.pg.proj.in .ptab{opacity:1;translate:0 0}
+.ptab:hover,.ptab:focus-visible{scale:1.07;translate:0 -12px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6));transition-delay:0s}
+.ptab::after{content:"Open folder →";position:absolute;left:50%;top:-6%;translate:-50% 0;background:var(--blush);color:var(--wine);font-weight:500;font-size:clamp(11px,1vw,14px);padding:.35em 1em;border-radius:99px;opacity:0;transition:opacity .3s,top .3s;white-space:nowrap;pointer-events:none}
+.ptab:hover::after,.ptab:focus-visible::after{opacity:1;top:-12%}
+@media (max-width:900px){.ptabs{grid-template-columns:repeat(3,minmax(0,1fr))}.phead{width:min(90vw,700px)}}
+@media (max-width:520px){.ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* folders menu: a laptop desktop */
+.pg.menu{aspect-ratio:auto;height:calc(100svh - 64px);min-height:0;display:block;padding:0;background:transparent}
+.mbar{position:absolute;top:0;left:0;right:0;z-index:4;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(25,18,22,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;color:#fff;letter-spacing:.01em;border-bottom:1px solid rgba(255,255,255,.08)}
+.mbar .ml,.mbar .mr{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.mbar .apple{color:var(--blush);font-size:15px}
+.mbar b{font-weight:600}
+.mbar svg{width:17px;height:17px}
+.mbar .mr svg:nth-child(2){width:26px}
+.mgrid{position:absolute;inset:30px 0 0 0;z-index:3}
+.dsk{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;transform:rotate(var(--rot,0deg));transition:left .5s cubic-bezier(.3,1.2,.5,1),top .5s cubic-bezier(.3,1.2,.5,1),transform .3s cubic-bezier(.3,1.5,.5,1),opacity .6s ease calc(var(--d)*70ms + .15s);opacity:0}
+.pg.menu.in .dsk{opacity:1}
+.dsk.dragging{transition:opacity .2s;z-index:20!important;cursor:grabbing;transform:rotate(var(--rot,0deg)) scale(1.06)}
+.mfold{width:132px;padding:8px 6px 6px;border-radius:10px;text-align:center;text-decoration:none;z-index:5}
+.mfold img{width:100px;margin:0 auto;aspect-ratio:240/188;height:auto;filter:drop-shadow(2px 6px 7px rgba(0,0,0,.55));pointer-events:none}
+.mfold span{display:inline-block;margin-top:6px;padding:2px 10px;background:#f7efe6;color:#3b0a20;font-weight:500;font-size:13px;line-height:1.35;box-shadow:1px 2px 4px rgba(0,0,0,.45);border-radius:4px}
+.mfold:hover{transform:scale(1.06)}
+.mfold.sel span,.mfold:focus-visible span{background:#d890b0;color:#2a0516}
+.mfold.tape::before{content:"";position:absolute;top:-2px;left:50%;width:62px;height:20px;translate:-50% 0;rotate:var(--tr,-8deg);background:repeating-linear-gradient(45deg,rgba(243,194,216,.82) 0 6px,rgba(255,235,244,.82) 6px 12px);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2;clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 12%,100% 24%,97% 40%,100% 60%,96% 80%,100% 100%,0 100%,4% 85%,0 70%,4% 50%,0 30%)}
+.stk{z-index:4;cursor:grab;filter:drop-shadow(2px 4px 5px rgba(0,0,0,.5))}
+.stk img{width:100%;height:auto;pointer-events:none}
+.stk:hover{transform:rotate(calc(var(--rot,0deg) + 14deg)) scale(1.1)}
+.note{z-index:4;width:170px;padding:12px 14px 14px;background:#f7efe6;color:#3b0a20;font-family:"Pinyon Script",cursive;font-size:26px;line-height:1.05;box-shadow:2px 5px 10px rgba(0,0,0,.5);cursor:grab}
+.dhint{position:absolute;left:24px;bottom:18px;z-index:3;margin:0;font-size:13px;color:rgba(255,255,255,.55)}
+@media (max-width:760px){
+ .pg.menu{height:auto;min-height:calc(100svh - 64px)}
+ .mgrid{position:relative;inset:auto;padding:54px 14px 70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 6px}
+ .mfold{position:relative;width:auto}.mfold img{width:84px}
+ .stk,.note{display:none}
+ .mbar .ml span:not(.apple){display:none}
+ .dhint{display:none}
+}
+/* cover: fills the first screen, stays put and fades as the folders scroll up */
+.homewrap{position:relative;height:calc(200svh - 64px)}
+.stage{position:sticky;top:64px;z-index:2;height:calc(100svh - 64px)}
+.cover{position:absolute;inset:0;z-index:1;display:grid;place-items:center;will-change:opacity}
+.stage>.pg.menu{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;will-change:opacity}
+.cover #p1{width:min(100%,calc((100svh - 64px)*16/9));background:transparent}
+.down{position:absolute;left:50%;bottom:clamp(10px,2.5vh,28px);translate:-50% 0;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(243,194,216,.7);background:rgba(0,0,0,.35);color:#f3c2d8;cursor:pointer;display:grid;place-items:center;z-index:7;animation:nudge 1.8s ease-in-out infinite}
+.down svg{width:26px;height:26px}
+.down:hover{background:#f3c2d8;color:#5a0a2c}
+@keyframes nudge{50%{translate:-50% 8px}}
+@media (max-width:760px) and (orientation:portrait){.homewrap{height:auto}.stage{position:relative;top:0;height:auto}.cover{position:relative;min-height:60svh}.stage>.pg.menu{position:relative;opacity:1;pointer-events:auto}.down{bottom:-6px}}
+
+#p1 .it,#p1 .it img{animation:none!important;transition:opacity .7s ease,scale .9s cubic-bezier(.3,1.5,.5,1)!important}
+#p1 .it:hover{rotate:0deg!important;scale:1!important}
+/* chrome star trail on the cover */
+.spark{position:absolute;z-index:6;pointer-events:none;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);animation:spark 1.4s cubic-bezier(.2,.7,.3,1) forwards;filter:drop-shadow(0 0 4px rgba(255,255,255,.7)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.spark svg{display:block;width:100%;height:100%}
+@keyframes spark{0%{opacity:0;transform:scale(.2) rotate(var(--a))}18%{opacity:1;transform:scale(1.1) rotate(calc(var(--a) + 40deg))}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3) rotate(calc(var(--a) + 160deg))}}
+#p1{cursor:default}
+/* about: one long pink panel framed by the zebra, parts appear as you scroll */
+.story{position:relative;z-index:2;padding:clamp(14px,3vw,48px) clamp(14px,3vw,48px) clamp(40px,5vw,80px)}
+.longpanel{max-width:1700px;margin:0 auto;border-radius:clamp(10px,1.4vw,22px);overflow:hidden;background:#9b0047;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.pg.about{width:100%}
+.sp{position:absolute;z-index:3;will-change:opacity,transform,clip-path}
+.sp img{height:100%}
+.sp.star{z-index:4;transform:rotate(var(--r))}
+.sp.star img{animation:wobble 5s ease-in-out infinite alternate}
+.shint{position:absolute;left:50%;bottom:4%;translate:-50% 0;z-index:5;background:rgba(0,0,0,.55);color:#f3c2d8;font-size:14px;padding:8px 16px;border-radius:99px;transition:opacity .4s;animation:nudge2 1.8s ease-in-out infinite}
+@keyframes nudge2{50%{translate:-50% 6px}}
+/* about title screen, in the style of the cover */
+.aboutwrap{position:relative}
+.atitle{position:sticky;top:64px;z-index:1;height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;will-change:opacity}
+.ainner{position:relative;width:min(92vw,1300px);display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:clamp(10px,3vw,50px)}
+.aname{grid-column:1/-1;margin:0 0 -2vw;text-align:center;font-family:"Bodoni Moda",Didot,Georgia,serif;color:#fff;font-size:clamp(20px,2.6vw,40px);letter-spacing:.04em}
+.ahead{margin:0;line-height:.8;text-align:center}
+.ascript{display:block;font-family:"Pinyon Script",cursive;font-weight:400;color:#d890b0;font-size:clamp(90px,15vw,250px);line-height:1}
+.abig{display:block;margin-top:-5vw;padding-left:.9em;font-family:"Pinyon Script",cursive;font-weight:400;color:#9b0047;font-size:clamp(90px,15vw,250px);line-height:1}
+.apol{position:relative;margin:0;justify-self:center;width:min(100%,360px);background:#f6f3ee;padding:4% 4% 15%;rotate:5deg;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.apol>img:first-child{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.apol .ast1,.apol .ast2,.apol .ast3{position:absolute;height:auto;filter:drop-shadow(2px 4px 5px rgba(0,0,0,.5))}
+.ast1{width:32%;left:-16%;top:-9%;rotate:-14deg}
+.ast2{width:26%;left:2%;top:6%;rotate:8deg}
+.ast3{width:30%;right:-14%;bottom:4%;rotate:12deg}
+.atitle .down{bottom:clamp(14px,3vh,30px)}
+.story{z-index:2}
+@media (max-width:760px){.ainner{grid-template-columns:1fr}.apol{width:52%;rotate:4deg;margin-top:28px}.aname{margin:0}.atitle{height:auto;min-height:calc(100svh - 64px);padding:30px 0 80px;position:relative;top:0}}
+/* interests: long panel, one interest at a time with big gaps */
+.ipanel{container-type:inline-size;padding:clamp(60px,9vh,120px) 7cqw clamp(80px,14vh,160px);display:flex;flex-direction:column;gap:clamp(60px,11vh,130px)}
+.irow{display:flex;align-items:center;justify-content:center;gap:6cqw}
+.irow.r{flex-direction:row-reverse}
+.sp.rel{position:relative;flex:none}
+.sp.rel img{height:auto;filter:drop-shadow(3px 8px 12px rgba(0,0,0,.35))}
+.ipol>img:first-child{aspect-ratio:3/4}
+.ipol .ic1,.ipol .ic2{position:absolute;height:auto;filter:drop-shadow(3px 6px 8px rgba(0,0,0,.5))}
+.ic1{width:48%;left:-30%;bottom:-8%;rotate:-8deg}
+.ic2{width:42%;right:-24%;top:-10%;rotate:10deg}
+@media (max-width:760px){.irow,.irow.r{flex-direction:column;gap:22px}.ipanel{gap:64px}.ipanel .sp.rel{width:70cqw!important}.ipanel .sp.rel.text{width:86cqw!important}}
+/* interests title: a pile of her things */
+.pile{position:relative;margin:0;justify-self:center;width:min(100%,520px);aspect-ratio:1}
+.pile img{position:absolute;height:auto;filter:drop-shadow(3px 8px 10px rgba(0,0,0,.55))}
+.pile .pp{background:#f6f3ee;padding:3% 3% 10%;box-shadow:0 14px 28px rgba(0,0,0,.55);filter:none}
+.p-thrift{width:38%;left:4%;top:6%;rotate:-9deg}
+.p-canada{width:36%;right:8%;top:0;rotate:8deg}
+.p-books{width:44%;left:6%;bottom:6%;rotate:-3deg}
+.p-music{width:40%;right:2%;bottom:30%;rotate:14deg}
+.p-goggles{width:52%;left:30%;bottom:8%;rotate:-6deg}
+.p-french{width:30%;right:0;bottom:2%;rotate:-4deg;background:#f6f3ee;padding:3% 4%;box-shadow:0 8px 16px rgba(0,0,0,.45);filter:none}
+.p-star{width:17%;left:38%;top:-3%;rotate:12deg}
+.p-star2{width:15%;left:-4%;bottom:42%;rotate:-16deg}
+@media (max-width:760px){.pile{width:78%;margin-top:20px}}
+.itext{margin:0;width:min(46cqw,560px);color:#fff;font-family:Poppins,system-ui,sans-serif;font-weight:400;font-size:clamp(17px,1.55vw,24px);line-height:1.45;text-wrap:balance}
+.irow.l .itext{text-align:left}.irow.r .itext{text-align:right}
+@media (max-width:760px){.irow .itext{width:86cqw!important;text-align:center!important}}
+/* ---------- Socsi Society case study ---------- */
+.cs{position:relative;--wine:#773047;--deep:#5b2135;--pk:#f4bfdb;--lil:#d9c6f3;--cream:#fff4f8;color:var(--cream);font-family:Poppins,system-ui,sans-serif}
+.cs-panel{background:var(--wine);max-width:1600px}
+.cs-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.cs .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.cs .rv.in{opacity:1;transform:none}
+.cs-kicker{margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pk)}
+.cs-kicker.dark{color:var(--wine)}
+/* hero */
+.cs-hero.atitle{overflow:visible}.cs-hero .cs-herogrid{width:100%}
+.cs-herogrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.cs-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.cs-tags span{padding:7px 14px;border-radius:99px;border:1px solid rgba(244,191,219,.5);color:var(--pk);font-size:13px;font-weight:500}
+.cs-word{margin:0}.cs-word img{width:min(100%,640px);height:auto}
+.cs-lede{margin:22px 0 34px;max-width:30ch;font-size:clamp(19px,1.9vw,26px);line-height:1.4;font-weight:400;color:#fff}
+.cs-mini{display:flex;flex-wrap:wrap;gap:clamp(20px,3.5vw,48px);padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.cs-mini div{display:flex;flex-direction:column}
+.cs-mini b{font-size:clamp(28px,3vw,40px);font-weight:700;color:var(--pk);line-height:1.05;white-space:nowrap}
+.cs-mini span{font-size:14px;opacity:.85;max-width:16ch}
+.cs-hr{position:relative;justify-self:center;transition-delay:.15s}
+.cs-phone{position:relative;width:clamp(230px,24vw,320px);aspect-ratio:9/19;border-radius:46px;background:#111;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 2px #333;rotate:4deg}
+.cs-notch{position:absolute;top:20px;left:50%;translate:-50% 0;width:32%;height:22px;border-radius:99px;background:#000;z-index:3}
+.cs-screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.cs-phone{display:block;text-decoration:none;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.cs-phone:hover{transform:translateY(-8px) scale(1.02)}
+.cs-screen{container-type:size;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111}
+.cs-scroll{position:absolute;inset:0 0 auto;animation:feed 40s ease-in-out infinite alternate}
+@keyframes feed{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.ig-bar{display:flex;align-items:center;justify-content:space-between;padding:44px 12px 8px;font-size:12px}
+.ig-bar b{font-size:13px}.ig-back{font-size:22px;line-height:1}.ig-dots{font-size:9px;letter-spacing:1px}
+.ig-prof{display:flex;align-items:center;gap:14px;padding:6px 12px}
+.ig-av{width:62px;height:62px;border-radius:50%;object-fit:cover;padding:2px;background:#fff;box-shadow:0 0 0 2px #e1306c}
+.ig-stats{display:flex;gap:14px;flex:1;justify-content:center}
+.ig-stats div{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.ig-stats b{font-size:14px}.ig-stats span{font-size:11px;color:#333}
+.ig-bio{padding:6px 12px 8px;font-size:11px;line-height:1.35;display:flex;flex-direction:column}
+.ig-bio b{font-size:12px}
+.ig-btns{display:flex;gap:6px;padding:0 12px 10px}
+.ig-btns span{flex:1;text-align:center;font-size:11px;font-weight:600;padding:6px 0;border-radius:8px;background:#efefef}
+.ig-btns .fol{background:#0095f6;color:#fff}
+.ig-tabs{display:flex;border-top:1px solid #e6e6e6}
+.ig-tabs span{flex:1;text-align:center;padding:7px 0;font-size:13px;color:#999}
+.ig-tabs .on{color:#111;box-shadow:inset 0 -1.5px #111}
+.cs-feed{display:block;width:100%;height:auto}
+.ig-status{height:38px;background:#fff}
+.cs-iglink{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:22px;font-size:14px;font-weight:500;color:var(--pk)}
+.cs-iglink svg{width:18px;height:18px}
+.cs-float{position:absolute;background:#fff;color:var(--wine);border-radius:16px;padding:12px 16px;box-shadow:0 18px 36px rgba(0,0,0,.35);display:flex;flex-direction:column;line-height:1.15}
+.cs-float b{font-size:24px;font-weight:700}.cs-float span{font-size:12px;color:#8a5a6b}
+.cs-float.f1{left:-24%;top:58%;rotate:-6deg}
+.cs-float.f2{right:-18%;bottom:16%;rotate:5deg;background:var(--pk)}
+/* problem */
+.cs-problem{padding:clamp(80px,12vh,140px) 0;background:var(--wine)}
+.cs-big{margin:0 0 40px;font-size:clamp(34px,5vw,72px);line-height:1.08;font-weight:600;letter-spacing:-.02em;max-width:18ch}
+.cs-big span{display:inline;color:#fff}
+.cs-big span:nth-child(2){color:var(--pk)}
+.cs-big span:nth-child(3){color:var(--lil)}
+.cs-body{max-width:60ch;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:rgba(255,244,248,.88);margin:0}
+/* results */
+.cs-results{padding:clamp(80px,12vh,140px) 0;background:var(--pk);color:var(--wine)}
+.cs-rhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.cs-rsub{margin:0;font-size:16px;color:#8a3d5a}
+.cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cs-stat{background:#fff4f8;border-radius:24px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:6px;box-shadow:0 14px 30px rgba(119,48,71,.14)}
+.cs-stat b{font-size:clamp(32px,3.3vw,50px);line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--wine);white-space:nowrap}
+.cs-stat .l{font-size:16px;font-weight:500}
+.cs-stat .d{font-size:14px;color:#9a5470}
+.cs-stat.wide{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap;background:var(--wine);color:var(--cream)}
+.cs-stat.wide b{color:var(--pk);font-size:clamp(30px,3.6vw,52px)}
+.cs-stat:nth-child(2){transition-delay:.08s}.cs-stat:nth-child(3){transition-delay:.16s}.cs-stat:nth-child(4){transition-delay:.24s}
+/* approach */
+.cs-approach{padding:clamp(90px,14vh,160px) 0;background:var(--wine)}
+.cs-two{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,100px);align-items:start}
+.cs-sticky{position:sticky;top:110px}
+.cs-h{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.1;font-weight:600;letter-spacing:-.015em}
+.cs-list{list-style:none;margin:0;padding:0;counter-reset:a}
+.cs-list li{counter-increment:a;position:relative;padding:26px 0 26px 64px;border-top:1px solid rgba(255,255,255,.18);font-size:clamp(19px,1.7vw,25px);line-height:1.35}
+.cs-list li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.cs-list li::before{content:"";position:absolute;left:0;top:30px;width:34px;height:34px;border-radius:50%;background:var(--pk);box-shadow:inset 0 0 0 8px var(--wine),0 0 0 1px var(--pk)}
+/* work */
+.cs-work{padding:clamp(80px,12vh,140px) 0 clamp(80px,12vh,130px);background:var(--deep)}
+.cs-chips{display:flex;flex-wrap:wrap;gap:12px}
+.cs-chips span{padding:14px 22px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(244,191,219,.35);font-size:clamp(16px,1.3vw,19px)}
+.cs-chips span:nth-child(odd){background:var(--pk);color:var(--wine);border-color:var(--pk)}
+.cs-photos{position:relative;display:grid;grid-template-columns:1.2fr .8fr 1fr;grid-template-rows:auto auto;gap:clamp(14px,2vw,26px);align-items:center}
+.cs-photos figure{margin:0;background:#fff;padding:10px 10px 34px;box-shadow:0 22px 44px rgba(0,0,0,.4);cursor:zoom-in;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .9s ease}
+.cs-photos figure img{width:100%;height:auto;display:block}
+.cs-photos .p1{grid-column:1;grid-row:1;rotate:-3deg}
+.cs-photos .p2{grid-column:2;grid-row:1/3;rotate:2deg;padding-bottom:10px}
+.cs-photos .p3{grid-column:3;grid-row:1;rotate:4deg}
+.cs-photos .p4{grid-column:3;grid-row:2;rotate:-2deg}
+.cs-photos figure:hover{rotate:0deg;transform:scale(1.04);z-index:3}
+.cs-cap{margin:24px 0 0;font-size:14px;opacity:.7;text-align:center}
+@media (max-width:900px){.cs-herogrid,.cs-two{grid-template-columns:1fr}.cs-hr{margin-top:20px}.cs-stats{grid-template-columns:1fr 1fr}.cs-sticky{position:static}.cs-photos{grid-template-columns:1fr 1fr}.cs-photos .p1{grid-column:1/-1;grid-row:auto}.cs-photos .p2,.cs-photos .p3,.cs-photos .p4{grid-column:auto;grid-row:auto}.cs-float.f1{left:-12%}.cs-float.f2{right:-10%}}
+@media (max-width:520px){.cs-stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cs .rv{opacity:1;transform:none}.cs-scroll{animation:none}}
+/* Hidden Strength brand */
+.cs-hs{--wine:#4b2683;--deep:#2e1656;--pk:#f2a3d4;--lil:#8fd0ff}
+.cs-hs .cs-word img{width:min(100%,560px)}
+.cs-hs .cs-big span:nth-child(2){color:#ff7cc2}
+.cs-hs .cs-results{background:linear-gradient(120deg,#f6c1e1,#d9c9ff)}
+.cs-hs .cs-kicker.dark{color:#4b2683}
+.cs-hs .cs-rsub{max-width:60ch;color:#4b2683;font-size:clamp(16px,1.3vw,19px)}
+.cs-hs .cs-float.f2{background:linear-gradient(120deg,#ff7cc2,#8fa8ff);color:#fff}.cs-hs .cs-float.f2 span{color:#fff}
+.cs-hs .cs-list li::before{background:linear-gradient(135deg,#ff4fa3,#5aa9ff);box-shadow:inset 0 0 0 8px var(--wine),0 0 0 1px #ff7cc2}
+.cs-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cs-rule{background:#fff;border-radius:24px;padding:clamp(22px,2.6vw,34px);display:flex;gap:18px;align-items:flex-start;color:#2e1656;box-shadow:0 14px 30px rgba(75,38,131,.15)}
+.cs-rule .n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff4fa3,#5aa9ff)}
+.cs-rule p{margin:0;font-size:clamp(17px,1.5vw,22px);line-height:1.4;font-weight:500}
+.cs-rule:nth-child(2){transition-delay:.08s}.cs-rule:nth-child(3){transition-delay:.16s}.cs-rule:nth-child(4){transition-delay:.24s}
+@media (max-width:700px){.cs-rules{grid-template-columns:1fr}}
+/* Women's Awards Wales brand */
+.cs-waw{--wine:#1f3a56;--deep:#132739;--pk:#e2bf6b;--lil:#f3e2b0}
+.cs-scroll.slow{animation-duration:70s}
+.waw-title{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
+.waw-logo{width:clamp(90px,9vw,130px);height:auto;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.waw-title h1{margin:0;font-size:clamp(36px,4.4vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.02em;color:#fff;max-width:9ch}
+.cs-waw .cs-big span:nth-child(1){color:#fff}.cs-waw .cs-big span:nth-child(2){color:#e2bf6b}.cs-waw .cs-big span:nth-child(3){color:#f3e2b0}
+.cs-waw .cs-results{background:linear-gradient(135deg,#f3dc9a,#d9b45a)}
+.cs-waw .cs-kicker.dark{color:#1f3a56}
+.cs-waw .cs-stat b{color:#1f3a56}
+.cs-waw .cs-stat .d{color:#7a6230}
+.cs-waw .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-waw .cs-stat.wide2{grid-column:1/-1;background:#fff8e6}
+.cs-waw .cs-stat.wide2 b{font-size:clamp(26px,3vw,44px);white-space:normal}
+.cs-waw .cs-stat.wide{background:#1f3a56}.cs-waw .cs-stat.wide b{color:#e2bf6b;white-space:normal}
+.cs-waw .cs-float.f1{background:#1f3a56;color:#e2bf6b}.cs-waw .cs-float.f1 span{color:#f3e2b0}
+.cs-waw .cs-float.f2{background:#e2bf6b;color:#1f3a56}.cs-waw .cs-float.f2 span{color:#1f3a56}
+.cs-waw .cs-chips span:nth-child(odd){background:#e2bf6b;color:#132739;border-color:#e2bf6b}
+.cs-waw .cs-list li::before{background:#e2bf6b;box-shadow:inset 0 0 0 8px var(--wine),0 0 0 1px #e2bf6b}
+.cs-waw .cs-h{font-size:clamp(26px,3vw,44px)}
+/* Women's Academy Wales brand */
+.cs-wacw{--wine:#1c2a45;--deep:#111b30;--pk:#f2c4d4;--lil:#e8d29b}
+.cs-scroll.slower{animation-duration:130s}
+.waw-logo.wl{background:#fff;padding:6px}
+.cs-wacw .cs-big span:nth-child(1){color:#fff}.cs-wacw .cs-big span:nth-child(2){color:#f2c4d4}.cs-wacw .cs-big span:nth-child(3){color:#e8d29b}
+.cs-wacw .cs-results{background:linear-gradient(135deg,#fbe3ec,#f2c4d4)}
+.cs-wacw .cs-kicker.dark{color:#1c2a45}
+.cs-wacw .cs-stat b{color:#1c2a45}
+.cs-wacw .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-wacw .cs-stat.wide{background:#1c2a45}.cs-wacw .cs-stat.wide b{color:#e8d29b}
+.cs-wacw .cs-float.f1{background:#e8d29b;color:#1c2a45}.cs-wacw .cs-float.f1 span{color:#1c2a45}
+.cs-wacw .cs-float.f2{background:#f2c4d4;color:#1c2a45}.cs-wacw .cs-float.f2 span{color:#1c2a45}
+.cs-wacw .cs-list li::before{background:#e8d29b;box-shadow:inset 0 0 0 8px var(--wine),0 0 0 1px #e8d29b}
+.cs-wacw .cs-h{font-size:clamp(26px,3vw,44px)}
+.cs-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cs-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(24px,3vw,40px)}
+.cs-card p:last-child{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:rgba(255,255,255,.9)}
+.cs-card:nth-child(2){transition-delay:.1s}
+@media (max-width:760px){.cs-cards{grid-template-columns:1fr}}
+/* Believe brand */
+.cs-bel{--wine:#b10f2a;--deep:#7d0a1d;--pk:#ffc9cf;--lil:#fff0e8}
+.bel-word img{width:min(100%,460px);filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.cs-bel .cs-big span:nth-child(1){color:#fff}.cs-bel .cs-big span:nth-child(2){color:#ffc9cf}.cs-bel .cs-big span:nth-child(3){color:#fff0e8}
+.cs-bel .cs-results{background:linear-gradient(135deg,#ffe3e5,#ffbcbb)}
+.cs-bel .cs-kicker.dark{color:#b10f2a}
+.cs-bel .cs-rsub{color:#7d0a1d}
+.cs-bel .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-bel .cs-stat b{color:#b10f2a;font-size:clamp(26px,2.8vw,42px);white-space:normal}
+.cs-bel .cs-float.f1{background:#fff;color:#b10f2a}.cs-bel .cs-float.f1 span{color:#7d0a1d}
+.cs-bel .cs-float.f2{background:#ffc9cf;color:#b10f2a}.cs-bel .cs-float.f2 span{color:#7d0a1d}
+.cs-bel .cs-chips span:nth-child(odd){background:#ffc9cf;color:#7d0a1d;border-color:#ffc9cf}
+.cs-bel .cs-list li::before{background:#ffc9cf;box-shadow:inset 0 0 0 8px var(--wine),0 0 0 1px #ffc9cf}
+@media (max-width:700px){.cs-bel .cs-stats{grid-template-columns:1fr}}
+/* ---------- events ---------- */
+.cs-ev{--wine:#8c0a45;--deep:#5e062e;--pk:#f6b8d4;--lil:#ffd9ea}
+.ev-title{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(96px,13vw,190px);line-height:.95;color:#fff;letter-spacing:0;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.cs-ev .cs-tags span{border-color:rgba(246,184,212,.55)}
+.ev-stack{position:relative;width:clamp(280px,32vw,460px);aspect-ratio:1/1.08}
+.pol{position:absolute;margin:0;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 24px 50px rgba(0,0,0,.55);width:62%;animation:polfloat 7s ease-in-out infinite alternate}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pol figcaption{font-family:Caveat,cursive;color:#5e062e;font-size:clamp(17px,1.5vw,22px);text-align:center;padding:6px 0 9px;line-height:1}
+.pol.p1{left:0;top:4%;rotate:-7deg;z-index:2}
+.pol.p2{right:0;top:0;rotate:6deg;z-index:1;animation-delay:-2s}
+.pol.p2 img{aspect-ratio:4/3.6}
+.pol.p3{left:22%;bottom:0;rotate:2deg;z-index:3;width:56%;animation-delay:-4s}
+.pol.p3 img{aspect-ratio:4/3.4}
+@keyframes polfloat{to{transform:translateY(-10px)}}
+.htk{position:absolute;width:78%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border-radius:14px;padding:20px 36px;box-sizing:border-box;color:#5e062e;background:#fff4f8;box-shadow:0 24px 50px rgba(0,0,0,.5);animation:polfloat 7s ease-in-out infinite alternate;
+ -webkit-mask:radial-gradient(circle 16px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.htk span{font-size:12px;font-weight:700;letter-spacing:.3em}
+.htk b{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-size:clamp(20px,1.9vw,28px);line-height:1.08}
+.htk i{font-style:normal;font-size:12px;opacity:.6;letter-spacing:.1em}
+.htk.p1{left:0;top:2%;rotate:-8deg;z-index:1}
+.htk.p2{right:0;top:31%;rotate:6deg;z-index:2;background:#f6b8d4;animation-delay:-2.5s}
+.htk.p3{left:6%;top:63%;rotate:-2deg;z-index:3;background:#ffd9ea;animation-delay:-5s}
+.ev-panel{background:var(--wine)}
+.ev-feats{padding:clamp(80px,12vh,140px) 0 clamp(40px,6vh,80px)}
+.ev-feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(50px,8vh,100px)}
+.ev-feat.flip .ev-fimg{order:2}
+.ev-fimg{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ev-fimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ev-fimg:hover img{transform:scale(1.04)}
+.ev-fticket{cursor:default;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#fff4f8 0 22px,#fde7f0 22px 44px);aspect-ratio:4/2.6}
+.ev-fticket div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;color:var(--wine);padding:20px}
+.ev-fticket span{font-size:13px;font-weight:600;letter-spacing:.3em}
+.ev-fticket b{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,50px);line-height:1.05}
+.ev-fticket i{font-style:normal;font-size:14px;opacity:.75}
+.ev-fh{margin:0 0 16px;font-size:clamp(28px,3vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.ev-fstats{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.ev-fstats div{display:flex;flex-direction:column}
+.ev-fstats b{font-size:clamp(30px,3vw,44px);line-height:1.05;color:var(--pk);font-weight:700}
+.ev-fstats span{font-size:14px;opacity:.85}
+.ev-group{padding:clamp(60px,9vh,110px) 0}
+.ev-group:nth-of-type(2){background:var(--deep)}
+.ev-group:nth-of-type(3){background:#6f0837}
+.ev-group:nth-of-type(4){background:var(--deep)}
+.ev-ghead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 30px;margin-bottom:34px}
+.ev-ghead .cs-kicker{margin:0;font-size:clamp(15px,1.4vw,18px)}
+.ev-gsub{margin:0;font-size:15px;opacity:.8}
+.ev-tickets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px 20px}
+.tk{display:flex;min-height:112px;border-radius:12px;background:#fff4f8;color:#5e062e;box-shadow:0 14px 28px rgba(0,0,0,.25);--r:0deg;rotate:var(--r);position:relative;
+ -webkit-mask:radial-gradient(circle 11px at calc(100% - 64px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 64px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+ mask:radial-gradient(circle 11px at calc(100% - 64px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 64px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.cs .tk.rv.in{transform:none}
+.tk:hover{rotate:0deg}
+.tk{transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1),rotate .4s ease}
+.tk-main{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.tk-main b{font-size:clamp(16px,1.3vw,19px);line-height:1.25;font-weight:600}
+.tk-org{font-size:13.5px;opacity:.75}
+.tk-when{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#8c0a45;color:#fff;padding:3px 9px;border-radius:99px;margin-bottom:4px}
+.tk-stub{width:64px;flex:none;border-left:2px dashed rgba(94,6,46,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tk-stub span{writing-mode:vertical-rl;rotate:180deg;font-size:11px;font-weight:700;letter-spacing:.24em}
+.tk-stub i{font-style:normal;font-size:10px;opacity:.6;writing-mode:vertical-rl;rotate:180deg;letter-spacing:.08em}
+.tk-sup{background:#f6b8d4}
+.tk-sup .tk-when{background:#5e062e}
+.tk-took{background:#ffd9ea}
+.ev-gal{padding:clamp(80px,12vh,130px) 0}
+.ev-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ev-photos figure{margin:0;position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3.5;box-shadow:0 18px 36px rgba(0,0,0,.3)}
+.ev-photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ev-photos figure:hover img{transform:scale(1.05)}
+.ev-photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font-size:14px;font-weight:500;background:linear-gradient(transparent,rgba(40,0,18,.85))}
+.ev-cta{padding:clamp(60px,10vh,110px) 0 clamp(80px,12vh,130px);background:var(--deep);text-align:center}
+.ev-cta .cs-big{margin:0 auto 30px}
+.ev-btn{display:inline-block;padding:16px 34px;border-radius:99px;background:var(--pk);color:#5e062e;font-weight:600;font-size:18px;text-decoration:none;transition:transform .3s,background .3s}
+.ev-btn:hover{transform:translateY(-3px);background:#fff}
+@media (max-width:900px){.ev-feats-grid{grid-template-columns:1fr}.cs-ev .cs-hr{display:none}.ev-feat,.ev-feat.flip{grid-template-columns:1fr}.ev-feat.flip .ev-fimg{order:0}.ev-photos{grid-template-columns:1fr 1fr}.ev-stack{width:min(86vw,400px)}}
+@media (max-width:520px){.ev-tickets{grid-template-columns:1fr}.ev-photos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pol,.htk{animation:none}}
+.ev-hero{width:100%}.ev-hero .cs-hl{max-width:760px}
+.ev-feats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ev-feat{display:block;margin:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:clamp(24px,2.6vw,36px)}
+.ev-feat .ev-ftext>*{opacity:1;transform:none}
+.ev-feats-grid .ev-feat:nth-child(2){transition-delay:.1s}.ev-feats-grid .ev-feat:nth-child(3){transition-delay:.2s}
+.tk{-webkit-mask:none;mask:none;border-radius:14px}
+@media (max-width:900px){.ev-feats-grid{grid-template-columns:1fr}}
+/* ---------- contact: the pink nokia ---------- */
+.ctwrap{position:relative;z-index:2;height:400vh}
+.ct-stage{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url(img/zebra.webp) center/cover #000}
+.ct-title{position:absolute;left:50%;top:4%;translate:-50% 0;margin:0;text-align:center;color:#fff;z-index:6;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.8);line-height:1}
+.ct-title .a{display:block;font-family:Poppins,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(13px,1.6vw,20px);letter-spacing:.24em}
+.ct-title .b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(64px,9vw,120px);line-height:1.05}
+.ct-hint{position:absolute;left:50%;bottom:3%;translate:-50% 0;margin:0;font-family:Poppins,sans-serif;font-weight:500;font-size:clamp(13px,1.4vw,16px);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:999px;z-index:6;animation:nudge2 1.8s ease-in-out infinite}
+.ct-phone{position:absolute;left:0;top:0;transform-origin:50% 32.7%;z-index:3}
+.ct-body{position:relative;z-index:2;display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.ct-screen{position:absolute;z-index:1;left:13.6%;top:21.3%;width:71.8%;height:22.8%;overflow:hidden;container-type:size;border-radius:4%/5%;color:#fff4f8;font-family:Poppins,sans-serif;
+ background:linear-gradient(rgba(94,6,46,.86),rgba(140,10,69,.9)),url(img/zebra.webp) center/cover}
+.ct-bar{position:absolute;left:0;right:0;top:0;height:11cqh;padding:0 4cqw;display:flex;align-items:center;justify-content:space-between;font-size:4.2cqw;font-weight:600;letter-spacing:.12em;z-index:3}
+.ct-bar .sig{display:flex;align-items:flex-end;gap:.7cqw;height:4.5cqw}.ct-bar .sig i{width:1.1cqw;background:#fff4f8;border-radius:.3cqw}
+.ct-bar .sig i:nth-child(1){height:30%}.ct-bar .sig i:nth-child(2){height:55%}.ct-bar .sig i:nth-child(3){height:78%}.ct-bar .sig i:nth-child(4){height:100%}
+.ct-bar .bat{width:6.5cqw;height:3.2cqw;border:.45cqw solid #fff4f8;border-radius:.6cqw;padding:.4cqw;box-sizing:border-box;position:relative}
+.ct-bar .bat::after{content:"";position:absolute;right:-1.2cqw;top:30%;width:.7cqw;height:40%;background:#fff4f8;border-radius:0 .3cqw .3cqw 0}
+.ct-bar .bat i{display:block;height:100%;width:78%;background:#f6b8d4;border-radius:.2cqw}
+.ct-pg{position:absolute;inset:11cqh 0 0;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .45s ease,transform .45s ease;transform:scale(.97);pointer-events:none}
+.ct-screen[data-pg="home"] .ct-home,.ct-screen[data-pg="menu"] .ct-menu,.ct-screen[data-pg="card"] .ct-card{opacity:1;transform:none;pointer-events:auto}
+.ct-soft{position:absolute;bottom:3.5cqh;left:50%;translate:-50% 0;font-size:4.4cqw;font-weight:600;letter-spacing:.06em}
+.ct-clock{margin-top:12cqh;font-size:21cqw;font-weight:600;line-height:1;letter-spacing:-.02em}
+.ct-date{font-size:4.4cqw;opacity:.85;margin-top:1.5cqh}
+.ct-mh{align-self:stretch;text-align:center;font-size:4.8cqw;font-weight:600;letter-spacing:.06em;padding:1cqh 0 2cqh;border-bottom:.35cqw solid rgba(255,244,248,.35)}
+.ct-icons{display:flex;align-items:center;gap:6cqw;margin-top:8cqh}
+.ct-icons .ic{display:grid;place-items:center;width:17cqw;height:17cqw;border-radius:4cqw;color:#fff4f8}
+.ct-icons .ic svg{width:60%;height:60%}
+.ct-icons .ic.dim{opacity:.45}
+.ct-icons .ic.on{width:28cqw;height:28cqw;background:#f6b8d4;box-shadow:0 0 0 1cqw rgba(246,184,212,.35);animation:ctpulse 1.2s ease-in-out infinite alternate}
+.ct-icons .ic.on svg{width:66%;height:66%}
+@keyframes ctpulse{to{box-shadow:0 0 0 2.2cqw rgba(246,184,212,.15)}}
+.ct-ml{margin-top:4cqh;font-size:6cqw;font-weight:600}
+.ct-cardin{flex:1;align-self:stretch;display:flex;align-items:center;gap:5cqw;padding:0 5cqw 2cqh}
+.ct-av{width:30cqw;height:30cqw;flex:none;border-radius:50%;object-fit:cover;border:.9cqw solid #f6b8d4;box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.35)}
+.ct-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.ct-name{font-family:"Pinyon Script",cursive;font-weight:400;font-size:7.8cqw;white-space:nowrap;line-height:1.05;color:#fff}
+.ct-role{font-size:2.9cqw;opacity:.85;margin:.6cqw 0 2.6cqw;letter-spacing:.04em}
+.ct-row{display:flex;align-items:center;gap:2.2cqw;margin-top:1.6cqw;padding:1.7cqw 2.6cqw;border-radius:99px;background:#f6b8d4;color:#5e062e;text-decoration:none;font-size:3.5cqw;font-weight:600;transition:background .25s,transform .25s}
+.ct-row svg{width:4.4cqw;height:4.4cqw;flex:none}
+.ct-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-row em{font-style:normal;opacity:.7}
+.ct-row:hover,.ct-row:focus-visible{background:#fff;transform:translateX(.8cqw)}
+.mob .ct-av{width:26cqw;height:26cqw}.mob .ct-cardin{gap:4cqw;padding:0 4cqw 1cqh}.mob .ct-role{font-size:3.6cqw;margin:0 0 1cqw}.mob .ct-name{font-size:8.6cqw;margin-bottom:1cqw}.mob .ct-row{font-size:4.6cqw;padding:2cqw 3cqw;margin-top:1.8cqw}.mob .ct-row svg{width:5.2cqw;height:5.2cqw}
+@media (prefers-reduced-motion:reduce){.ct-hint,.ct-icons .ic.on{animation:none}}
+/* ---------- skills: bag of skills ---------- */
+.skwrap{position:relative;z-index:2;height:560vh;background:transparent}
+.sk-stage{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;container-type:size;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/zebra.webp) center/cover #000}
+.sk-title{position:absolute;left:50%;top:5%;translate:-50% 0;margin:0;text-align:center;color:#fff;z-index:6;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.sk-title .a{display:block;font-family:Poppins,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(13px,2cqmin,22px);letter-spacing:.22em}
+.sk-title .b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(58px,12cqmin,140px);line-height:1.05;color:#fff}
+.sk-hint{position:absolute;left:50%;bottom:4%;translate:-50% 0;margin:0;font-family:Poppins,sans-serif;font-weight:500;font-size:clamp(13px,1.8cqmin,17px);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:999px;z-index:6;animation:nudge2 1.8s ease-in-out infinite}
+.sk-end{position:absolute;right:2%;bottom:2%;margin:0;font-family:Poppins,sans-serif;font-weight:500;font-size:clamp(11px,1.6cqmin,15px);color:#fff;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .6s;z-index:6}
+.sk-bag,.sk-item{position:absolute;left:0;top:0;will-change:transform}
+.sk-bag{z-index:4;filter:drop-shadow(0 24px 34px rgba(0,0,0,.6))}
+.sk-bag svg,.sk-bag img,.sk-item svg,.sk-item img{display:block;width:100%;height:auto}
+.sk-item{z-index:5;opacity:0;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.55)) drop-shadow(0 12px 16px rgba(0,0,0,.6));transition:filter .3s}
+.sk-item.done{cursor:default}
+.sk-item.done:hover{filter:drop-shadow(0 0 2px rgba(255,255,255,.8)) drop-shadow(0 20px 24px rgba(0,0,0,.7))}
+.sk-item .pill{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:999px;padding:14% 12%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sk-item .pill img{width:100%;height:auto}
+.skphone{position:relative;display:block;aspect-ratio:9/19;background:#111;border-radius:17%/8%;padding:5%;box-shadow:inset 0 0 0 1.5px #444;cursor:pointer;text-decoration:none}
+.skphone .scr{display:block;height:100%;overflow:hidden;border-radius:13%/6%;background:#fff}
+.sk-item .skphone .scr img{width:100%;height:auto;animation:igscroll 16s ease-in-out 1s infinite alternate}
+.skphone .notch{position:absolute;left:50%;top:6.5%;width:30%;height:3.2%;translate:-50% 0;border-radius:99px;background:#111}
+@keyframes igscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-49%)}}
+.sk-note{position:absolute;left:0;top:0;z-index:6;width:clamp(170px,25cqmin,270px);box-sizing:border-box;padding:12px 16px 13px;border-radius:14px;background:rgba(0,0,0,.72);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.14);font-family:Poppins,sans-serif;color:#fff;font-size:clamp(12px,1.75cqmin,16px);line-height:1.35;opacity:0;display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.sk-note b{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1.12em;margin-bottom:4px}
+.sk-note .arr{position:absolute;width:52px;height:52px;overflow:visible}
+.sk-note .arr path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
+.sk-note.tools{text-align:center;align-items:center;width:clamp(220px,36cqmin,400px)}
+@container (max-aspect-ratio:3/4){.sk-note{width:44cqw;padding:7px 10px 8px;border-radius:11px;line-height:1.28;font-size:clamp(10.5px,2.9cqw,13px)}.sk-note b{margin-bottom:2px}.sk-note.tools{display:none}.sk-note .arr{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.sk-hint{animation:none}}
+/* project prev/next */
+.pnav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px clamp(16px,4vw,60px);background:#000}
+.pnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:99px;border:1.5px solid var(--pink);color:var(--blush);text-decoration:none;font-size:14px;transition:background .25s,color .25s}
+.pnav a:hover,.pnav a.all{background:var(--blush);color:var(--wine)}
+
+/* top nav */
+#top{position:fixed;top:0;left:0;right:0;z-index:60;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(14px,3vw,36px);transition:background .3s}
+#top.solid{background:rgba(0,0,0,.88)}
+main{padding-top:64px}
+#top .home{font-family:"Pinyon Script",cursive;font-size:30px;line-height:1;color:var(--blush);text-decoration:none}
+#links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+#links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;color:#fff;text-decoration:none;font-size:14px;transition:background .25s,color .25s}
+#links a:hover{background:rgba(243,194,216,.18)}
+#links a.on{background:var(--blush);color:var(--wine)}
+#burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+#burger i{position:absolute;left:11px;right:11px;height:2px;background:#fff;transition:.3s}
+#burger i:nth-child(1){top:15px}#burger i:nth-child(2){top:21px}#burger i:nth-child(3){top:27px}
+#top.open #burger i:nth-child(1){top:21px;rotate:45deg}#top.open #burger i:nth-child(2){opacity:0}#top.open #burger i:nth-child(3){top:21px;rotate:-45deg}
+@media (max-width:760px){
+ #burger{display:block;z-index:2}
+ #links{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,0,5,.96);translate:0 -100%;transition:translate .45s cubic-bezier(.7,0,.2,1)}
+ #top.open #links{translate:0 0}
+ #links a{font-size:22px;min-height:52px;padding:0 26px}
+}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pink);z-index:70}
+#loader{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader span{font-family:"Pinyon Script",cursive;font-size:clamp(60px,10vw,120px);color:var(--pink);animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+body.ready #loader{opacity:0;visibility:hidden}
+#turn{display:none}
+@media (max-width:760px) and (orientation:portrait){
+ #turn{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:65;gap:10px;align-items:center;justify-content:space-between;background:var(--blush);color:var(--wine);padding:6px 6px 6px 14px;font-size:14px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+ #turn button{background:none;border:0;color:inherit;font-size:22px;width:44px;height:44px;cursor:pointer}
+ #turn.gone{display:none}
+}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.open{display:grid}
+#lb img{width:auto;height:auto;max-width:94vw;max-height:90vh;border-radius:6px;animation:lbIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes lbIn{from{scale:.9;opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .base,.it,.ptab,.phead,.dsk{opacity:1!important;scale:1!important;translate:0 0!important}
+ .base,.phead{transform:none!important}.it{transform:rotate(var(--r))!important}
+ body.ready #zebra,#zebra{opacity:.26}
+}
+</style>
 </head>
 <body>
-
-<!-- ============ NAV ============ -->
-<nav class="nav" aria-label="Primary">
-  <button class="nav-pill active" data-target="#hero">Home</button>
-  <button class="nav-pill" data-target="#about">About Me</button>
-  <button class="nav-pill" data-target="#skills">Skills</button>
-  <button class="nav-pill" data-target="#work">My Work</button>
-  <button class="nav-pill" data-target="#events">Events</button>
-  <button class="nav-pill" data-target="#contact">Contact</button>
-</nav>
-
-<!-- ============ HERO ============ -->
-<header class="hero" id="hero">
-  <div class="wrap stage">
-
-    <img class="sticker interactive bob sz-xl hide-mobile" src="assets/stickers/chrome-star-lg.svg" alt=""
-         style="--sticker-rot: rotate(-8deg); top: 4%; left: 4%;" loading="eager">
-    <img class="sticker interactive bob delay1 sz-sm" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(10deg); top: 20%; left: 12%;" loading="eager">
-    <img class="sticker interactive bob delay1 sz-md" src="assets/stickers/sparkle-lg.svg" alt=""
-         style="--sticker-rot: rotate(6deg); top: 6%; right: 6%;" loading="eager">
-    <img class="sticker interactive sz-lg hide-mobile" src="assets/stickers/chrome-star-lg.svg" alt=""
-         style="--sticker-rot: rotate(12deg); top: 30%; left: 0;" loading="eager">
-    <img class="sticker interactive sz-sm hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(-14deg); top: 34%; right: 0;" loading="eager">
-    <img class="sticker interactive sz-xxs" src="assets/stickers/sparkle-sm.svg" alt=""
-         style="--sticker-rot: rotate(0deg); top: 64%; left: 5%;" loading="eager">
-    <img class="sticker interactive sz-sm" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(15deg); top: 68%; right: 9%;" loading="eager">
-    <img class="sticker interactive bob delay2 sz-md hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(-6deg); bottom: 2%; right: 1%;" loading="eager">
-    <img class="sticker interactive sz-xs" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-10deg); bottom: 5%; left: 4%;" loading="eager">
-    <img class="sticker interactive bob sz-sm hide-mobile" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-9deg); top: 14%; right: 2%;" loading="eager">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(20deg); top: 44%; left: -1%;" loading="eager">
-    <img class="sticker interactive sz-xxs" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-6deg); bottom: 1%; left: 30%;" loading="eager">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(8deg); bottom: 1%; right: 18%;" loading="eager">
-
-    <div class="hero-inner">
-      <span class="hero-script-accent script">Social • Creative • Events</span>
-      <h1 class="hero-title">EVIE<br>PALMER-JONES</h1>
-      <p class="hero-tagline">Turning <strong>brands</strong> into <strong>communities</strong> through
-        <strong>social strategy</strong>, <strong>content that connects</strong>, and <strong>events worth showing
-        up for</strong>.</p>
-      <div class="hero-cta">
-        <a href="#work" class="pill-btn clickable">See my work</a>
-        <a href="#contact" class="pill-btn outline clickable">Get in touch</a>
-      </div>
-    </div>
-  </div>
+<div id="zebra" aria-hidden="true"></div>
+<div id="loader" aria-hidden="true"><span>Evie</span></div>
+<div id="bar"></div>
+<header id="top">
+ <a class="home" href="#home" aria-label="Evie Palmer-Jones, home">Evie</a>
+ <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+ <ul id="links">
+  <li><a href="#home" data-v="home">Home</a></li><li><a href="#about" data-v="about">About</a></li><li><a href="#interests" data-v="interests">Interests</a></li><li><a href="#projects" data-v="projects">Projects</a></li><li><a href="#skills" data-v="skills">Skills</a></li><li><a href="#events" data-v="events">Events</a></li><li><a href="#contact" data-v="contact">Contact</a></li>
+ </ul>
 </header>
-
-<!-- ============ ABOUT ============ -->
-<section id="about">
-  <div class="wrap stage">
-
-    <img class="sticker interactive sz-md hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(-10deg); top: -4%; right: 6%;">
-    <img class="sticker interactive sz-sm" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(12deg); bottom: 4%; left: 2%;">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/sparkle-sm.svg" alt=""
-         style="--sticker-rot: rotate(0deg); top: 20%; right: -1%;">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(16deg); top: 46%; left: -2%;">
-
-    <h2 class="section-heading">About Me</h2>
-
-    <div class="about-grid">
-      <div class="about-photo-trio">
-        <figure class="polaroid"><img src="assets/photo/about-1.jpg" alt="Photo to be added"></figure>
-        <figure class="polaroid"><img src="assets/photo/about-2.jpg" alt="Photo to be added"></figure>
-        <figure class="polaroid"><img src="assets/photo/about-3.jpg" alt="Photo to be added"></figure>
-        <svg class="about-photo-corner" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
-          <path d="M2 12 L22 12 M12 2 L12 22 M5 5 L19 19 M19 5 L5 19"/>
-        </svg>
-      </div>
-
-      <div class="about-body">
-        <p>Hey! I'm Evie! I'm a final-year <span class="highlight sky">Human and Social Sciences</span> student at
-          Cardiff University.</p>
-        <p>My degree is a BPS-accredited psychology degree with a focus on social psychology, alongside sociology,
-          social policy, criminology, and education. It's given me a broader view of society, and a genuine
-          passion for understanding people, behaviour, and communication.</p>
-        <p>I completed my professional placement year as <span class="highlight gold">Marketing and Events
-          Manager</span> for two small businesses run by the same solo female entrepreneur: Women's Academy Wales
-          (a women's network) and The Fabulous Facilitator (a training and facilitation company). I had sole
-          responsibility for both organisations' social media across Facebook, LinkedIn, and Instagram. A huge
-          focus of my work was <span class="highlight pink">building community offline through social media</span>,
-          something I'm genuinely passionate about.</p>
-        <p>What I'm really interested in is the intersection of social media, consumer behaviour, and community:
-          how brands use creativity, strategy, and insight to build authentic relationships and grow a community
-          online, then bring it offline. What drives me is people connecting with one another: I'm a people person
-          to my core, and I want to bring people together and make a positive impact.</p>
-      </div>
-    </div>
-
-    <div class="polaroid-label">✱ some things about me</div>
-    <div class="fact-grid">
-      <div class="fact">
-        <figure class="polaroid"><img src="assets/photo/reading-challenge.jpg" alt="Goodreads 2025 Reading Challenge, completed: 28 of 26 books read"></figure>
-        <p><span class="ast">✱</span>I love reading and I read 28 books last year!</p>
-      </div>
-      <div class="fact">
-        <figure class="polaroid"><img src="assets/photo/about-swim.jpg" alt="Evie with a teammate at a Cardiff University swimming competition"></figure>
-        <p><span class="ast gold">✱</span>I've been a competitive swimmer for 12 years, competing at national and
-          university championships. Swimming shaped who I am as a person, and I'll forever be grateful for the
-          sport.</p>
-      </div>
-      <div class="fact">
-        <figure class="polaroid"><img src="assets/photo/about-canada.jpg" alt="Evie at Lake Louise, Canada"></figure>
-        <p><span class="ast sky">✱</span>I solo travelled Canada this summer and completed a summer study
-          programme there! I love to travel and explore new places, especially meeting new people and hearing
-          their stories.</p>
-      </div>
-    </div>
-
-    <div class="note">
-      <div class="note-scrap-back"></div>
-      <img class="note-clip" src="assets/stickers/bulldog-clip.svg" alt="">
-      <img class="note-star" src="assets/stickers/chrome-star-sm.svg" alt="">
-      <div class="note-paper">
-        <span class="eyebrow">✱ aspiring to</span>
-        <p>Roles that combine marketing, communications, brand strategy, community building, creative strategy
-          &amp; entrepreneurship, combining analytical thinking with creativity to build meaningful campaigns.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="dashed-rule wrap">
-
-<!-- ============ SKILLS ============ -->
-<section id="skills">
-  <div class="wrap stage">
-    <div class="page-card">
-      <div class="crop-marks">
-        <span class="tl">⌐</span><span class="tr">⌐</span><span class="bl">⌐</span><span class="br">⌐</span>
-      </div>
-
-      <img class="sticker interactive sz-sm hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-           style="--sticker-rot: rotate(-12deg); top: -18px; right: 40px;">
-      <img class="sticker interactive sz-xs" src="assets/stickers/star-pink.svg" alt=""
-           style="--sticker-rot: rotate(14deg); bottom: -14px; left: 28px;">
-
-      <h2 class="section-heading">Skills</h2>
-
-      <div class="skills-grid">
-        <div class="skill-col">
-          <h3><img class="pixel-icon" src="assets/stickers/pixel-smiley.svg" alt="">Creative &amp; Design</h3>
-          <ul>
-            <li><span class="ast">✱</span>Canva design (posts, flyers, presentations)</li>
-            <li><span class="ast">✱</span>Branding &amp; visual identity</li>
-            <li><span class="ast">✱</span>Photo editing</li>
-            <li><span class="ast">✱</span>Cohesive visual content</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3><img class="pixel-icon" src="assets/stickers/pixel-people.svg" alt="">Social Media</h3>
-          <ul>
-            <li><span class="ast gold">✱</span>Engaging captions</li>
-            <li><span class="ast gold">✱</span>Scheduling &amp; posting</li>
-            <li><span class="ast gold">✱</span>Content calendars</li>
-            <li><span class="ast gold">✱</span>Strategy &amp; ideas</li>
-            <li><span class="ast gold">✱</span>Community engagement</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3><img class="pixel-icon" src="assets/stickers/pixel-calendar.svg" alt="">Event Support</h3>
-          <ul>
-            <li><span class="ast sky">✱</span>Planning &amp; timelines</li>
-            <li><span class="ast sky">✱</span>Online &amp; offline promotion</li>
-            <li><span class="ast sky">✱</span>On-the-day coordination</li>
-            <li><span class="ast sky">✱</span>RSVPs &amp; social coverage</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3><img class="pixel-icon" src="assets/stickers/pixel-notepad.svg" alt="">Organisational</h3>
-          <ul>
-            <li><span class="ast">✱</span>Time management</li>
-            <li><span class="ast">✱</span>Working independently</li>
-            <li><span class="ast">✱</span>Client communication</li>
-            <li><span class="ast">✱</span>Multitasking across projects</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tools-heading"><span class="ast" style="margin-right:6px;">✱</span>Tools &amp; Platforms</div>
-      <div class="tools-row">
-        <span class="tool-chip">Canva</span>
-        <span class="tool-chip">CapCut</span>
-        <span class="tool-chip">HubSpot</span>
-        <span class="tool-chip">Microsoft 365</span>
-        <span class="tool-chip">Mailchimp</span>
-        <span class="tool-chip">TikTok</span>
-        <span class="tool-chip">Instagram</span>
-        <span class="tool-chip">Facebook</span>
-        <span class="tool-chip">LinkedIn</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience">
-  <div class="wrap stage">
-
-    <img class="sticker interactive sz-md hide-mobile" src="assets/stickers/paperclip.svg" alt=""
-         style="--sticker-rot: rotate(10deg); top: 4%; right: 4%;">
-    <img class="sticker interactive sz-xs" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-16deg); bottom: 0; left: 0;">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(10deg); bottom: 8%; right: 8%;">
-
-    <h2 class="section-heading">Experience</h2>
-
-    <div class="role-list">
-
-      <div class="role" style="border-top:none; padding-top:0;">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Media Secretary</div>
-          <div class="role-dates">Ongoing</div>
-        </div>
-        <div class="role-org">Cardiff University Social Sciences Society</div>
-        <p class="role-summary">Currently running the society's social media, planning campaigns to build
-          community around social sciences. Led a full rebrand of our channels, from visuals to voice.</p>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Marketing and Events Coordinator</div>
-          <div class="role-dates">Feb 2026 – May 2026</div>
-        </div>
-        <div class="role-org">Freelance: BulliesOut</div>
-        <p class="role-summary">Short-term project: marketing and events support.</p>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Marketing and Events Manager</div>
-          <div class="role-dates">Sept 2025 – Jun 2026</div>
-        </div>
-        <div class="role-org">Professional Placement Year: Women's Academy Wales &amp; The Fabulous Facilitator</div>
-        <p class="role-summary">Led the planning, marketing, and execution of WAW events while overseeing
-          community engagement and communications.</p>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Marketing and Events Coordinator</div>
-          <div class="role-dates">Sep 2025 – Dec 2025</div>
-        </div>
-        <div class="role-org">Freelance: Believe Organ Donor Support</div>
-        <p class="role-summary">Short-term social media support in the run-up to the launch of Believe's Organ
-          Donation Memorial Garden. Worked with a small team, the CEO, and another SMM to create content
-          promoting the event and the charity.</p>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Research Assistant</div>
-          <div class="role-dates">Jun 2025 – Sep 2025</div>
-        </div>
-        <div class="role-org">Internship, Cardiff University Business School</div>
-        <p class="role-summary">Completed a research-based internship titled "Addressing Misinformation on
-          Social Media: Supporting Businesses and Society." This project explored how false information spreads
-          in digital environments and its impact on businesses.</p>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Marketing and Events Assistant</div>
-          <div class="role-dates">Apr 2025 – Sep 2025</div>
-        </div>
-        <div class="role-org">Insight Placement: Women's Academy Wales &amp; The Fabulous Facilitator</div>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast">✱</span>Market Research Placement</div>
-          <div class="role-dates">Feb 2025 – Apr 2025</div>
-        </div>
-        <div class="role-org">Celtic English Academy</div>
-        <p class="role-summary">Researched Cardiff Airport's inbound and outbound flight routes, and how they
-          affect international students travelling to and from Cardiff.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<hr class="dashed-rule wrap">
-
-<!-- ============ EDUCATION ============ -->
-<section id="education">
-  <div class="wrap stage">
-
-    <img class="sticker interactive sz-sm hide-mobile" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-10deg); top: 2%; right: 6%;">
-    <img class="sticker interactive sz-xs" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(12deg); bottom: 2%; left: 3%;">
-
-    <h2 class="section-heading">Education</h2>
-
-    <div class="role-list">
-
-      <div class="role" style="border-top:none; padding-top:0;">
-        <div class="role-head">
-          <div class="role-title"><span class="ast gold">✱</span>BSc Human &amp; Social Sciences</div>
-        </div>
-        <div class="role-org">with a Professional Placement Year, Cardiff University</div>
-        <p class="role-summary">On track for a 1st class. Year 2: 73%, Placement Year: 75%.</p>
-      </div>
-
-      <div class="role">
-        <div class="role-head">
-          <div class="role-title"><span class="ast gold">✱</span>Strategic Management &amp; New Enterprise Development</div>
-          <div class="role-dates">Jul 2026 – Aug 2026</div>
-        </div>
-        <div class="role-org">UBC VSP Summer Programme, Sauder School of Business, University of British Columbia</div>
-        <p class="role-summary">Completed an intensive one-month international summer programme, studying
-          entrepreneurship and strategic management through immersive, project-based learning with students from
-          around the world.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<hr class="dashed-rule wrap">
-
-<!-- ============ WORK ============ -->
-<section id="work">
-  <div class="wrap stage">
-
-    <img class="sticker interactive sz-lg hide-mobile" src="assets/stickers/sparkle-lg.svg" alt=""
-         style="--sticker-rot: rotate(-8deg); bottom: -4%; left: 1%;">
-    <img class="sticker interactive sz-sm" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(14deg); top: 0; right: 2%;">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-10deg); bottom: -2%; right: 6%;">
-
-    <h2 class="section-heading">My Work</h2>
-    <p class="work-intro">A look at the social content I've built for each project. Click a tab and scroll
-      through.</p>
-
-    <div class="work-tabs" role="tablist">
-      <button class="work-tab-btn active clickable" data-tab="socsi">Social Sciences Society</button>
-      <button class="work-tab-btn clickable" data-tab="wawards">Women's Awards Wales</button>
-      <button class="work-tab-btn clickable" data-tab="waw">Women's Academy Wales</button>
-      <button class="work-tab-btn clickable" data-tab="believe">Believe ODS</button>
-    </div>
-
-    <div class="work-panel active" data-panel="socsi">
-      <div class="work-panel-meta">
-        <span class="eyebrow" style="display:block; margin-bottom:8px;">✱ my current project</span>
-        <h4>Social Sciences Society: Social Media Revamp</h4>
-      </div>
-
-      <div class="work-case">
-        <a href="https://www.instagram.com/cardiffunisocsisociety/" target="_blank" rel="noopener" class="pill-btn clickable">View on Instagram</a>
-
-        <p>With Socsi Society, I wanted to completely revamp the society's presence on social media.</p>
-        <p>Previously, the society had inconsistent branding and wasn't clearly communicating what made it
-          different.</p>
-        <p>Rather than positioning the society as simply another university society account, I wanted the brand
-          to communicate that Social Sciences is a community beyond the degree.</p>
-
-        <span class="eyebrow">✱ my approach</span>
-        <p>I worked alongside the committee to:</p>
-        <ul>
-          <li>Reposition the social identity</li>
-          <li>Develop a new visual direction</li>
-          <li>Create content pillars</li>
-          <li>Redesign Instagram</li>
-          <li>Develop an event promotion strategy</li>
-          <li>Focus on community rather than simply advertising events</li>
-          <li>Make the account more accessible, including Welsh-language translations on our posts</li>
-        </ul>
-
-        <span class="eyebrow">✱ the work</span>
-        <ul>
-          <li>New bio</li>
-          <li>Built a colour palette &amp; set brand fonts</li>
-          <li>Event promotion graphics</li>
-          <li>Reel concepts, developed and ready to film</li>
-          <li>Broadcast &amp; community strategy</li>
-        </ul>
-
-        <p class="note-inline">Currently working on utilising Instagram broadcast channels to create a more
-          exclusive community. (I'm on committee for this academic year, until I graduate in July.)</p>
-      </div>
-
-      <div class="work-scroll">
-        <figure class="work-frame"><img src="assets/work/socsi-old-grid.jpg" alt="Socsi Society's old Instagram grid, before the rebrand" loading="lazy"><figcaption>old instagram</figcaption></figure>
-        <figure class="work-frame"><img src="assets/work/socsi-new-grid.jpg" alt="Socsi Society's new Instagram grid, after the rebrand" loading="lazy"><figcaption>new instagram</figcaption></figure>
-        <figure class="work-frame"><img src="assets/work/socsi-bio.jpg" alt="Socsi Society's rebranded Instagram profile and bio" loading="lazy"><figcaption>bio &amp; highlights</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="work-panel" data-panel="wawards">
-      <div class="work-panel-meta">
-        <h4>Women's Awards Wales: Award Campaign</h4>
-      </div>
-
-      <div class="work-case">
-        <a href="https://womensawardswales.co.uk" target="_blank" rel="noopener" class="pill-btn clickable">Visit Website</a>
-
-        <span class="eyebrow">✱ objective</span>
-        <p>Increase awareness, nominations, attendance, and engagement.</p>
-
-        <span class="eyebrow">✱ strategy</span>
-        <ul class="arrow-list">
-          <li>Campaign concept</li>
-          <li>Audience</li>
-          <li>Content pillars</li>
-          <li>Social rollout</li>
-          <li>Email</li>
-          <li>Event promotion</li>
-        </ul>
-
-        <span class="eyebrow">✱ the work</span>
-        <p>I designed the entire brand system myself: the colours, the fonts, all of it. From there I built out
-          every touchpoint:</p>
-        <ul>
-          <li>Award graphics</li>
-          <li>Instagram, Facebook &amp; LinkedIn posts in the run-up</li>
-          <li>Email campaigns</li>
-          <li>Event branding</li>
-          <li>Event content</li>
-          <li>The event brochure</li>
-          <li>The physical awards &amp; certificates themselves</li>
-        </ul>
-
-        <p class="note-inline">150+ nominations, 150 attendees. Held at the Senedd, March 2026.</p>
-      </div>
-
-      <div class="work-scroll">
-        <div class="work-frame"><img src="assets/work/wawards-sponsors-finalists.jpg" alt="WAW sponsor thank-you posts and finalist announcement graphics" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/wawards-spotlights.jpg" alt="WAW finalist spotlight graphics and awards charity post" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/wawards-winners.jpg" alt="WAW award winner announcement graphics" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/wawards-trophy-1.jpg" alt="The physical glass star Legacy Award trophy, designed by Evie" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/wawards-trophy-2.jpg" alt="The Legacy Award trophy alongside the printed event brochure" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/wawards-trophy-3.jpg" alt="The Legacy Award trophy displayed with the finalists brochure spread" loading="lazy"></div>
-      </div>
-    </div>
-
-    <div class="work-panel" data-panel="waw">
-      <div class="work-panel-meta">
-        <h4>Women's Academy Wales: Social Media &amp; Community</h4>
-      </div>
-
-      <div class="work-case">
-        <a href="https://womensacademywales.co.uk" target="_blank" rel="noopener" class="pill-btn clickable">Visit Website</a>
-
-        <p>Women's Academy Wales is a community-driven organisation creating spaces for connection, confidence,
-          and professional development through a programme of in-person events.</p>
-
-        <p>I had complete creative and strategic ownership of the organisation's social media presence across
-          Instagram, Facebook, and LinkedIn, adapting content and messaging to suit each platform and audience.</p>
-
-        <span class="eyebrow">✱ driving attendance</span>
-        <p>My role centred around using digital marketing to build awareness and drive attendance to in-person
-          experiences, including:</p>
-        <ul>
-          <li>Retreats</li>
-          <li>Networking events</li>
-          <li>Open mic nights</li>
-          <li>Speaking events</li>
-          <li>Social and community events</li>
-        </ul>
-
-        <p>Alongside social media, I planned and executed email marketing campaigns to promote events, engage the
-          existing community, and keep members informed.</p>
-
-        <p>From campaign planning and content creation to copywriting, scheduling, and platform management, I
-          oversaw the whole process, from idea to content to audience to event. I worked closely with the
-          co-founders throughout to make sure everything reflected their vision, each of whom also has her own
-          personal brand tied to a separate business, so the content was crafted to build visibility for them
-          individually too.</p>
-
-        <p class="note-inline">LinkedIn impressions up 498%.</p>
-      </div>
-
-      <div class="work-scroll">
-        <div class="work-frame"><img src="assets/work/waw-social.jpg" alt="Social media content designed for Women's Academy Wales" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/waw-branding-intro.jpg" alt="Women's Academy Wales brand introduction and upcoming events posts" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/waw-founders.jpg" alt="Who Are WAW? post introducing the founders" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/waw-summer-social.jpg" alt="WAW Summer Social event flyer" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/waw-speakers.jpg" alt="Meet Our Speakers open mic night promotional grid" loading="lazy"></div>
-      </div>
-    </div>
-
-    <div class="work-panel" data-panel="believe">
-      <div class="work-panel-meta">
-        <h4>Believe Organ Donor Support: Social Media &amp; Campaign Support</h4>
-      </div>
-
-      <div class="work-case">
-        <p>I worked alongside the CEO and another Social Media Manager to build Believe's social media presence
-          across TikTok, Instagram, and Facebook, particularly in the lead-up to the launch of the organisation's
-          Organ Donation Garden.</p>
-
-        <p>I created and supported a range of TikToks, Instagram content, and Facebook posts, helping to build
-          awareness, generate engagement, and encourage people to attend the garden launch.</p>
-
-        <p>A key part of the role was developing campaigns around Organ Donation Week, alongside a wider
-          promotional campaign designed to generate interest and attendance for the garden launch.</p>
-
-        <p class="note-inline">The campaign helped bring the event to a much wider audience, with the Mayor of
-          Cardiff attending and the launch receiving coverage from ITV and national news.</p>
-
-        <p><strong>Social:</strong> TikTok · Instagram · Facebook</p>
-        <p><strong>Campaigns:</strong> Organ Donation Week · Organ Donation Garden Launch</p>
-        <p><strong>Content:</strong> Short-form video · Social posts · Campaign content · Event promotion</p>
-      </div>
-
-      <div class="work-scroll">
-        <div class="work-frame"><img src="assets/work/believe-ods.jpg" alt="Believe Organ Donor Support event display" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/believe-grid-1.jpg" alt="Believe Organ Donor Support social content grid" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/believe-grid-2.jpg" alt="Believe Organ Donor Support social content grid" loading="lazy"></div>
-        <div class="work-frame"><img src="assets/work/believe-grid-3.jpg" alt="Believe Organ Donor Support social content grid" loading="lazy"></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<hr class="dashed-rule wrap">
-
-<!-- ============ EVENTS ============ -->
-<section id="events">
-  <div class="wrap stage">
-
-    <img class="sticker interactive sz-sm hide-mobile" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(10deg); top: -2%; right: 4%;">
-    <img class="sticker interactive sz-xs" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(-14deg); bottom: 2%; left: 2%;">
-
-    <h2 class="section-heading">Events</h2>
-
-    <div class="events-marquees">
-      <div class="events-marquee">
-        <div class="events-marquee-track">
-          <img src="assets/work/event-waw-awards-2.jpg" alt="WAW Awards, Team WAW sash" loading="lazy">
-          <img src="assets/work/event-reignite-retreat.jpg" alt="Reignite Retreat" loading="lazy">
-          <img src="assets/work/event-diabetes-talk.jpg" alt="WAW Type 1 Diabetes awareness talk" loading="lazy">
-          <img src="assets/work/event-waw-reunion-signage.jpg" alt="WAW Awards Reunion: Moving Forward" loading="lazy">
-          <img src="assets/work/event-waw-awards-2.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-reignite-retreat.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-diabetes-talk.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-waw-reunion-signage.jpg" alt="" aria-hidden="true" loading="lazy">
-          <!-- duplicated for a seamless loop -->
-          <img src="assets/work/event-waw-awards-2.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-reignite-retreat.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-diabetes-talk.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-waw-reunion-signage.jpg" alt="" aria-hidden="true" loading="lazy">
-        </div>
-      </div>
-    </div>
-
-    <div class="eyebrow events-group-label">✱ Planned &amp; Delivered</div>
-    <ul class="events-list">
-      <li class="event-row"><h4>Women's Academy Wales Summer Social 2025</h4></li>
-      <li class="event-row"><h4>Women's Academy Wales Reignite Retreat, Sept 2025</h4></li>
-      <li class="event-row"><h4>Women's Academy Wales November Networking</h4></li>
-      <li class="event-row"><h4>Women's Academy Wales Winter Social</h4></li>
-      <li class="event-row"><h4>Women's Academy Wales Open Mic Night</h4></li>
-      <li class="event-row"><h4>Women's Awards Wales</h4></li>
-      <li class="event-row"><h4>NatWest x WAW International Women's Day Event</h4></li>
-      <li class="event-row"><h4>Women's Academy Wales Open Mic Night 2</h4></li>
-      <li class="event-row"><h4>WAW Awards Reunion Celebration Event</h4></li>
-    </ul>
-
-    <div class="events-marquees">
-      <div class="events-marquee">
-        <div class="events-marquee-track reverse">
-          <img src="assets/work/event-waw-iwd-group.jpg" alt="Cardiff Women's Network IWD event" loading="lazy">
-          <img src="assets/work/event-natwest-iwd.jpg" alt="NatWest x WAW IWD panel event" loading="lazy">
-          <img src="assets/work/event-shewho-uk.jpg" alt="SheWho UK International Women's Day event" loading="lazy">
-          <img src="assets/work/event-waw-iwd-group.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-natwest-iwd.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-shewho-uk.jpg" alt="" aria-hidden="true" loading="lazy">
-          <!-- duplicated for a seamless loop -->
-          <img src="assets/work/event-waw-iwd-group.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-natwest-iwd.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-shewho-uk.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-waw-iwd-group.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-natwest-iwd.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-shewho-uk.jpg" alt="" aria-hidden="true" loading="lazy">
-        </div>
-      </div>
-    </div>
-
-    <div class="eyebrow events-group-label">✱ Supported</div>
-    <ul class="events-list">
-      <li class="event-row"><h4>Mastering Diversity Conference 2025</h4></li>
-      <li class="event-row"><h4>Zokit Expo Cardiff</h4></li>
-      <li class="event-row"><h4>Believe Organ Donor Support Memorial Garden Launch</h4></li>
-      <li class="event-row"><h4>BulliesOut Sporting Club Lunch with Warren Gatland</h4></li>
-      <li class="event-row"><h4>SheWho UK International Women's Day 2026</h4></li>
-      <li class="event-row"><h4>BulliesOut International Women's Day 2026</h4></li>
-    </ul>
-
-    <div class="events-marquees">
-      <div class="events-marquee">
-        <div class="events-marquee-track">
-          <img src="assets/work/event-bulliesout-gatland.jpg" alt="BulliesOut Sporting Club Lunch with Warren Gatland" loading="lazy">
-          <img src="assets/work/event-openmic-2.jpg" alt="Open Mic Night 2.0" loading="lazy">
-          <img src="assets/work/event-mastering-diversity.jpg" alt="Mastering Diversity Conference 2025" loading="lazy">
-          <img src="assets/work/event-openmic-two-letters.jpg" alt="Open Mic Night 2.0, light-up TWO letters" loading="lazy">
-          <img src="assets/work/event-bulliesout-gatland.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-openmic-2.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-mastering-diversity.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-openmic-two-letters.jpg" alt="" aria-hidden="true" loading="lazy">
-          <!-- duplicated for a seamless loop -->
-          <img src="assets/work/event-bulliesout-gatland.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-openmic-2.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-mastering-diversity.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/work/event-openmic-two-letters.jpg" alt="" aria-hidden="true" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="contact-section">
-  <div class="wrap stage">
-
-    <img class="sticker interactive bob sz-lg hide-mobile" src="assets/stickers/chrome-star-lg.svg" alt=""
-         style="--sticker-rot: rotate(-10deg); top: -10%; left: 6%;">
-    <img class="sticker interactive bob delay1 sz-md" src="assets/stickers/sparkle-lg.svg" alt=""
-         style="--sticker-rot: rotate(8deg); top: -4%; right: 8%;">
-    <img class="sticker interactive sz-sm hide-mobile" src="assets/stickers/star-pink.svg" alt=""
-         style="--sticker-rot: rotate(-14deg); bottom: 4%; left: 14%;">
-    <img class="sticker interactive sz-xs" src="assets/stickers/sparkle-sm.svg" alt=""
-         style="--sticker-rot: rotate(0deg); bottom: 10%; right: 16%;">
-    <img class="sticker interactive sz-xs hide-mobile" src="assets/stickers/chrome-star-sm.svg" alt=""
-         style="--sticker-rot: rotate(18deg); top: 40%; left: -1%;">
-
-    <h2 class="contact-title">GET IN <span class="script">touch</span></h2>
-    <p class="contact-sub">Feel free to reach out to me for any freelance social media management or content
-      creation opportunities.</p>
-
-    <div class="contact-pills">
-      <a href="mailto:eviepalmerjones@icloud.com" class="pill-btn clickable">Email me</a>
-      <a href="https://www.linkedin.com/in/evie-palmer-jones-787293316/" target="_blank" rel="noopener" class="pill-btn outline clickable">LinkedIn</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">✱ Evie Palmer-Jones · 2026 ✱</div>
-</footer>
-
-<script src="js/main.js"></script>
+<div id="turn" role="note"><span>Turn your phone sideways to see the full portfolio.</span><button aria-label="Dismiss" id="turnX">×</button></div>
+<main id="main">
+<div class="view" data-view="home" hidden><div class="homewrap"><div class="stage"><div class="cover" id="cover"><section class="pg zb" id="p1" style="--bg:#000000" aria-label="Home"><div class="sr">Creative PORTFOLIO EVIE PALMER-JONES</div><div class="fadewrap" id="fadeText"><img class="base" src="img/p1-base.webp" alt="" draggable="false"></div><div class="it float" style="left:69.444%;top:3.086%;width:29.514%;height:44.444%;--r:0deg;--d:0"><img src="img/p1-c0.webp" alt="" draggable="false"></div><div class="it star" style="left:66.457%;top:15.389%;width:10.000%;height:18.981%;--r:19.37deg;--d:1"><img src="img/p1-star43.webp" alt="" draggable="false"></div><div class="it star" style="left:71.450%;top:22.908%;width:8.698%;height:15.000%;--r:0.0deg;--d:2"><img src="img/p1-star44.webp" alt="" draggable="false"></div></section><button class="down" id="downBtn" aria-label="Scroll down to the folders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><section class="pg menu zb" id="p2" aria-label="Menu"><div class="mbar" aria-hidden="true"><div class="ml"><span class="apple">✦</span><b>Evie</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></div><div class="mr"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor"/></svg><svg viewBox="0 0 30 16"><rect x="1" y="2" width="24" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="4.5" width="17" height="7" rx="1.5" fill="currentColor"/><rect x="26.5" y="6" width="2" height="4" rx="1" fill="currentColor"/></svg><span id="clock"></span></div></div><div class="mgrid" id="desktop"><a class="dsk mfold" data-k="#about" data-x="8" data-y="10" data-r="0" href="#about" data-ext="0" style="--d:0;--tr:7deg"><img src="img/mfold0.webp" alt="" draggable="false"><span>about me</span></a><a class="dsk mfold" data-k="#interests" data-x="29" data-y="50" data-r="0" href="#interests" data-ext="0" style="--d:1;--tr:-8deg"><img src="img/mfold4.webp" alt="" draggable="false"><span>interests</span></a><a class="dsk mfold" data-k="#projects" data-x="44" data-y="6" data-r="0" href="#projects" data-ext="0" style="--d:2;--tr:7deg"><img src="img/mfold1.webp" alt="" draggable="false"><span>projects</span></a><a class="dsk mfold" data-k="#skills" data-x="60" data-y="44" data-r="0" href="#skills" data-ext="0" style="--d:3;--tr:-8deg"><img src="img/mfold3.webp" alt="" draggable="false"><span>skills</span></a><a class="dsk mfold" data-k="#events" data-x="80" data-y="12" data-r="0" href="#events" data-ext="0" style="--d:4;--tr:7deg"><img src="img/mfold2.webp" alt="" draggable="false"><span>events</span></a><a class="dsk mfold" data-k="LINKEDIN" data-x="13" data-y="66" data-r="0" href="LINKEDIN" data-ext="1" style="--d:5;--tr:-8deg"><img src="img/mfold5.webp" alt="" draggable="false"><span>linkedin</span></a><a class="dsk mfold" data-k="#contact" data-x="76" data-y="64" data-r="0" href="#contact" data-ext="0" style="--d:6;--tr:7deg"><img src="img/mfold6.webp" alt="" draggable="false"><span>more</span></a><div class="dsk stk" aria-hidden="true" data-k="stk0" data-x="24" data-y="22" data-r="14" style="--d:7;width:78px"><img src="img/p1-star43.webp" alt="" draggable="false"></div><div class="dsk stk" aria-hidden="true" data-k="stk1" data-x="53" data-y="30" data-r="-12" style="--d:8;width:64px"><img src="img/p1-star44.webp" alt="" draggable="false"></div><div class="dsk stk" aria-hidden="true" data-k="stk2" data-x="90" data-y="44" data-r="6" style="--d:9;width:92px"><img src="img/stk-d.webp" alt="" draggable="false"></div><div class="dsk stk" aria-hidden="true" data-k="stk3" data-x="41" data-y="72" data-r="18" style="--d:10;width:58px"><img src="img/stk-a.webp" alt="" draggable="false"></div><div class="dsk stk" aria-hidden="true" data-k="stk4" data-x="4" data-y="42" data-r="-20" style="--d:11;width:50px"><img src="img/stk-b.webp" alt="" draggable="false"></div><div class="dsk stk" aria-hidden="true" data-k="stk5" data-x="66" data-y="80" data-r="10" style="--d:12;width:70px"><img src="img/stk-c.webp" alt="" draggable="false"></div></div><p class="dhint" aria-hidden="true">Click a folder to open it. Drag anything around.</p></section></div></div></div>
+<div class="view" data-view="about" hidden><div class="aboutwrap"><div class="atitle"><div class="ainner"><h1 class="ahead"><span class="ascript">About</span><span class="abig">me</span></h1><figure class="apol"><img src="img/about-portrait.webp" alt="Evie Palmer-Jones"><img class="ast1" src="img/p1-star43.webp" alt=""><img class="ast2" src="img/p1-star44.webp" alt=""><img class="ast3" src="img/stk-d.webp" alt=""></figure></div><button class="down adown" aria-label="Scroll down to read my story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel"><section class="pg about" id="p3" style="--bg:#9b0047" aria-label="About me"><div class="sr">For as long as I can remember, I&#x27;ve been making things. At nine, I was filming YouTube videos in my bedroom, convinced I&#x27;d be the next Zoella. I roped my family and friends into Video Star and iMovie edits, jumped on every musical.ly trend (and later TikTok), and ran my own photography Instagram, taking my DSLR out to shoot nature, my dogs and the people closest to me. My love of design has always been both digital and physical. I got a 9 in GCSE Art, the top grade, with a focus on natural forms, painting and clay. I&#x27;ve never really stopped. I still shoot regularly on my film camera and digicam, and I vlog my travels for YouTube in my spare time.</div><div class="sp text" data-s="-0.2" data-e="0.12" style="left:0.000%;top:3.704%;width:100.000%;height:26.173%"><img src="img/ab3-t1.webp" alt="" draggable="false"></div><div class="sp wipe-l" data-s="0.14" data-e="0.52" style="left:0.000%;top:30.617%;width:100.000%;height:37.037%"><img src="img/ab3-m2.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.54" data-e="0.68" style="left:0.000%;top:72.222%;width:100.000%;height:11.975%"><img src="img/ab3-b1.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.7" data-e="0.84" style="left:0.000%;top:86.173%;width:100.000%;height:12.593%"><img src="img/ab3-b2.webp" alt="" draggable="false"></div><div class="sp star" data-s="0.33" data-e="0.57" style="left:22.708%;top:56.444%;width:7.625%;height:18.741%;--r:0deg"><img src="img/p3-x73.webp" alt="" draggable="false"></div><div class="sp star" data-s="0.33" data-e="0.57" style="left:66.958%;top:29.778%;width:8.208%;height:14.000%;--r:0deg"><img src="img/p3-x74.webp" alt="" draggable="false"></div></section><section class="pg about" id="p4" style="--bg:#9b0047" aria-label="About me"><div class="sr">That mix of creativity and curiosity about people led me into marketing. I started gaining experience in social media marketing and events in early 2025, then spent my placement year as Marketing and Events Manager for a women&#x27;s network. At 17, I found my passion for psychology. In true grammar school style, I was steered towards academic A-levels (Chemistry, Biology and Psychology), and letting Art go was genuinely hard. But psychology stuck, and I went on to study it at degree level, specialising in social psychology. My degree has given me a broad view of society and a real fascination with people, which shapes how I create: I&#x27;m always thinking about who something is for and why it will resonate with them.</div><div class="sp text" data-s="0" data-e="0.14" style="left:0.000%;top:5.556%;width:100.000%;height:30.741%"><img src="img/ab4-t.webp" alt="" draggable="false"></div><div class="sp wipe-r" data-s="0.16" data-e="0.58" style="left:0.000%;top:36.296%;width:100.000%;height:33.827%"><img src="img/ab4-m2.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.62" data-e="0.8" style="left:0.000%;top:76.296%;width:100.000%;height:21.852%"><img src="img/ab4-b.webp" alt="" draggable="false"></div><div class="sp star" data-s="0.37" data-e="0.63" style="left:23.750%;top:59.111%;width:7.667%;height:13.556%;--r:0deg"><img src="img/p4-x86.webp" alt="" draggable="false"></div><div class="sp star" data-s="0.37" data-e="0.63" style="left:68.000%;top:32.370%;width:8.208%;height:13.926%;--r:0deg"><img src="img/p4-x87.webp" alt="" draggable="false"></div></section><section class="pg about" id="p5" style="--bg:#9b0047" aria-label="About me"><div class="sr">Across my placement, freelance and society roles, my work comes back to one thing: using social media to build communities online, then bringing them together in real life. I&#x27;m most interested in where social media, consumer behaviour and community meet, and how brands use creativity, strategy and insight to build lasting relationships with their audience. Lately, that has pulled me towards fashion: the psychology behind what we wear, how trends come and go, and how sustainable and secondhand brands can build communities worth being part of. At heart, I&#x27;m a people person. I love bringing people together, and I want my work to make a positive impact.</div><div class="sp slide" data-s="0" data-e="0.18" style="left:59.861%;top:11.728%;width:40.139%;height:85.802%"><img src="img/ab5-img.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.18" data-e="0.32" style="left:0.000%;top:14.198%;width:59.861%;height:19.383%"><img src="img/ab5-p1.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.33" data-e="0.47" style="left:0.000%;top:35.185%;width:59.861%;height:20.617%"><img src="img/ab5-p2.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.48" data-e="0.62" style="left:0.000%;top:56.790%;width:59.861%;height:20.000%"><img src="img/ab5-p3.webp" alt="" draggable="false"></div><div class="sp text" data-s="0.63" data-e="0.77" style="left:0.000%;top:77.778%;width:59.861%;height:12.963%"><img src="img/ab5-p4.webp" alt="" draggable="false"></div><div class="sp star" data-s="0.09" data-e="0.23" style="left:82.583%;top:10.296%;width:13.000%;height:22.074%;--r:0deg"><img src="img/p5-x93.webp" alt="" draggable="false"></div><div class="sp star" data-s="0.09" data-e="0.23" style="left:56.167%;top:78.296%;width:10.500%;height:17.185%;--r:0deg"><img src="img/p5-x94.webp" alt="" draggable="false"></div></section></div></div></div></div>
+<div class="view" data-view="interests" hidden><div class="aboutwrap"><div class="atitle"><div class="ainner"><h1 class="ahead"><span class="ascript">Interests</span></h1><figure class="pile" aria-hidden="true"><img class="pp p-thrift" src="img/int-fashion-img.webp" alt=""><img class="pp p-canada" src="img/int-travel-img.webp" alt=""><img class="pc p-books" src="img/int-books-img.webp" alt=""><img class="pc p-music" src="img/int-music-img.webp" alt=""><img class="pc p-goggles" src="img/int-swim-img.webp" alt=""><img class="pc p-french" src="img/int-french-img.webp" alt=""><img class="pc p-star" src="img/stk-d.webp" alt=""><img class="pc p-star2" src="img/p1-star43.webp" alt=""></figure></div><button class="down adown" aria-label="Scroll down to my interests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel ipanel"><div class="irow l"><div class="sp rel slide" data-dir="-1" style="width:22cqw"><img src="img/int-books-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I love reading all kinds of books! I read 28 books in 2025 and have just hit 30 this year.</p></div><div class="irow r"><div class="sp rel slide" data-dir="1" style="width:22cqw"><img src="img/int-music-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I love all kinds of music and think there&#x27;s nothing better than a concert or festival.</p></div><div class="irow l"><div class="sp rel slide" data-dir="-1" style="width:28cqw"><img src="img/int-swim-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I swam competitively for 12 years, racing at national and university championships. Swimming shaped who I am, and I&#x27;ll forever be grateful for the sport.</p></div><div class="irow r"><div class="sp rel slide" data-dir="1" style="width:20cqw"><img src="img/int-run-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I ran a half marathon for charity and raised £500.</p></div><div class="irow l"><div class="sp rel slide" data-dir="-1" style="width:22cqw"><img src="img/int-travel-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">This summer I travelled solo around Canada and completed a study programme there. I love exploring new places, especially meeting new people and hearing their stories.</p></div><div class="irow r"><div class="sp rel slide" data-dir="1" style="width:20cqw"><img src="img/int-globe-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I love to travel, and after I graduate I want to explore Asia and Oceania.</p></div><div class="irow l"><div class="sp rel slide" data-dir="-1" style="width:20cqw"><img src="img/int-fashion-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I love sustainable fashion! Around 80% of my wardrobe is thrifted or secondhand.</p></div><div class="irow r"><div class="sp rel slide" data-dir="1" style="width:20cqw"><img src="img/int-french-img.webp" alt="" draggable="false"></div><p class="sp rel text itext">I&#x27;m learning French and have recently completed my A1 part 2 course.</p></div></div></div></div></div>
+<div class="view" data-view="projects" hidden><section class="pg proj zb" id="projects-page" aria-label="Projects"><div class="sr">A look at the social content I&#x27;ve built for each of my recent projects. Click a tab and scroll through! SOCSI SOCIETY HIDDEN STRENGTH WOMEN&#x27;S AWARDS WALES WOMEN&#x27;S ACADEMY WALES BELIEVE ORGAN DONOR SUPPORT</div><img class="phead" src="img/proj-head.webp" alt="A look at the social content I've built for each of my recent projects. Click a tab and scroll through!"><div class="ptabs"><a class="ptab" href="#socsi" style="--d:0"><span class="pimg"><img src="img/ptab0.webp" alt="" draggable="false" style="width:93.6%"></span><span class="plabel">Socsi Society</span></a><a class="ptab" href="#hidden-strength" style="--d:1"><span class="pimg"><img src="img/ptab1.webp" alt="" draggable="false" style="width:86.9%"></span><span class="plabel">Hidden Strength</span></a><a class="ptab" href="#womens-awards-wales" style="--d:2"><span class="pimg"><img src="img/ptab2.webp" alt="" draggable="false" style="width:88.8%"></span><span class="plabel">Women&#x27;s Awards Wales</span></a><a class="ptab" href="#womens-academy-wales" style="--d:3"><span class="pimg"><img src="img/ptab3.webp" alt="" draggable="false" style="width:98.5%"></span><span class="plabel">Women&#x27;s Academy Wales</span></a><a class="ptab" href="#believe" style="--d:4"><span class="pimg"><img src="img/ptab4.webp" alt="" draggable="false" style="width:86.9%"></span><span class="plabel">Believe Organ Donor Support</span></a></div></section></div>
+<div class="view" data-view="socsi" hidden><div class="cs aboutwrap" id="cs-socsi"><div class="atitle cs-hero"><div class="cs-wrap cs-herogrid"><div class="cs-hl"><div class="cs-tags rv"><span>Society rebrand</span><span>Instagram</span><span>Sept to Nov 2026</span></div><h1 class="cs-word rv"><img src="img/socsi-word.webp" alt="socsi society"></h1><p class="cs-lede rv">A full rebrand to show that Social Sciences is a community beyond the degree.</p><div class="cs-mini rv"><div><b data-to="254000" data-suf="+">0</b><span>views</span></div><div><b data-to="760" data-suf="%">0</b><span>increase</span></div><div><b data-to="1" data-suf=" day">0</b><span>to sell out the Christmas ball</span></div></div></div><div class="cs-hr rv"><a class="cs-phone" href="https://www.instagram.com/cardiffunisocsisociety/" target="_blank" rel="noopener" aria-label="Open Socsi Society on Instagram"><div class="cs-notch"></div><div class="cs-screen"><div class="cs-scroll"><div class="ig-status"></div><img class="cs-feed" src="img/socsi-ig.webp" alt="The cardiffunisocsisociety Instagram profile and grid"></div></div></a><span class="cs-iglink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>View on Instagram ↗</span><div class="cs-float f1"><b>+362</b><span>new followers</span></div><div class="cs-float f2"><b>15k</b><span>top reel</span></div></div></div><button class="down adown" aria-label="Scroll down to the project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel cs-panel"><section class="cs-problem"><div class="cs-wrap"><p class="cs-kicker rv">The problem</p><h2 class="cs-big"><span class="rv">Inconsistent branding.</span> <span class="rv">No clear reason to follow.</span> <span class="rv">A membership that kept fading out every year.</span></h2><p class="cs-body rv">I led a full rebrand to change how the society showed up online. The goal was to stop it looking like just another university society account and show that Social Sciences is a community beyond the degree.</p></div></section><section class="cs-results"><div class="cs-wrap"><div class="cs-rhead rv"><p class="cs-kicker dark">The results</p><p class="cs-rsub">In the first three months, September to November 2026</p></div><div class="cs-stats"><div class="cs-stat rv"><b data-to="254000" data-suf="+">0+</b><span class="l">views in three months</span><span class="d">Up 760%</span></div><div class="cs-stat rv"><b data-to="1169" data-suf="">0</b><span class="l">followers</span><span class="d">Up 45% from around 800</span></div><div class="cs-stat rv"><b data-to="15000" data-suf="">0</b><span class="l">views on the top reel</span><span class="d">Two reels passed 10,000</span></div><div class="cs-stat rv"><b data-to="120" data-suf="+">0+</b><span class="l">members signed up</span><span class="d">In the first three weeks</span></div><div class="cs-stat wide rv"><b>Sold out in a day</b><span class="l">The Christmas ball</span></div></div></div></section><section class="cs-approach"><div class="cs-wrap cs-two"><div class="cs-sticky"><p class="cs-kicker rv">My approach</p><h2 class="cs-h rv">Working with the committee, I:</h2></div><ol class="cs-list"><li class="rv">Repositioned the society&#x27;s identity around community, not just events</li><li class="rv">Set a new visual direction</li><li class="rv">Built content pillars to keep posting consistent and purposeful</li><li class="rv">Redesigned the Instagram grid and profile</li><li class="rv">Created an event promotion strategy</li><li class="rv">Made the account more accessible, adding Welsh translations to posts</li></ol></div></section><section class="cs-work"><div class="cs-wrap"><p class="cs-kicker rv">The work</p><div class="cs-chips"><span class="rv">New bio and profile positioning</span><span class="rv">Colour palette and brand fonts</span><span class="rv">Event promotion graphics</span><span class="rv">Reels, from concept to filming and editing</span><span class="rv">A members-only WhatsApp broadcast group to keep the community active between events</span></div></div></section></div></div></div><nav class="pnav" aria-label="Project navigation"><a href="#believe">← Believe Organ Donor Support</a><a href="#projects" class="all">All projects</a><a href="#hidden-strength">Hidden Strength →</a></nav></div>
+<div class="view" data-view="hidden-strength" hidden><div class="cs cs-hs aboutwrap"><div class="atitle cs-hero"><div class="cs-wrap cs-herogrid"><div class="cs-hl"><div class="cs-tags rv"><span>Freelance</span><span>Instagram &amp; TikTok</span><span>Since Oct 2026</span></div><h1 class="cs-word rv"><img src="img/hs-word.webp" alt="Hidden Strength"></h1><p class="cs-lede rv">Leading social media for a charity offering a free mental health app for 13 to 24-year-olds.</p><div class="cs-mini rv"><div><b data-to="4" data-suf="">0</b><span>posts a week</span></div><div><b data-to="2" data-suf="">0</b><span>platforms</span></div><div><b>13–24</b><span>year-olds</span></div></div></div><div class="cs-hr rv"><a class="cs-phone" href="https://www.instagram.com/hiddenstrengthuk/" target="_blank" rel="noopener" aria-label="Open Hidden Strength on Instagram"><div class="cs-notch"></div><div class="cs-screen"><div class="cs-scroll"><div class="ig-status"></div><img class="cs-feed" src="img/hs-ig.webp" alt="The hiddenstrengthuk Instagram profile and grid"></div></div></a><span class="cs-iglink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>View on Instagram ↗</span><div class="cs-float f1"><b>4×</b><span>posts a week</span></div><div class="cs-float f2"><b>Together</b><span>with the mental health lead</span></div></div></div><button class="down adown" aria-label="Scroll down to the project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel cs-panel"><section class="cs-problem"><div class="cs-wrap"><p class="cs-kicker rv">The role</p><h2 class="cs-big"><span class="rv">Full ownership.</span> <span class="rv">Working with the mental health lead.</span> <span class="rv">Getting the tone right every time.</span></h2><p class="cs-body rv">The Hidden Strength Foundation is a charity offering a free mental health app for 13 to 24-year-olds. Since October 2026, I’ve led their Instagram and TikTok on a freelance basis, posting four times a week. I have full ownership of what goes out and work closely with the charity’s mental health lead, which means getting the tone right every time.</p></div></section><section class="cs-results"><div class="cs-wrap"><div class="cs-rhead rv"><p class="cs-kicker dark">Communicating responsibly</p><p class="cs-rsub">Mental health content for young people needs a different level of care. Every post follows clear rules I work within.</p></div><div class="cs-rules"><div class="cs-rule rv"><span class="n">1</span><p>Precise language that manages expectations, such as “digital support” rather than “therapy”</p></div><div class="cs-rule rv"><span class="n">2</span><p>Clear, honest messaging while the app’s support is on pause</p></div><div class="cs-rule rv"><span class="n">3</span><p>Signposting to UK-wide services like Hub of Hope</p></div><div class="cs-rule rv"><span class="n">4</span><p>Directing enquiries to the right place, since support can’t be given through DMs</p></div></div></div></section><section class="cs-approach"><div class="cs-wrap cs-two"><div class="cs-sticky"><p class="cs-kicker rv">The work</p><h2 class="cs-h rv">What goes out every week</h2></div><ol class="cs-list"><li class="rv">Awareness-day content, from International Men’s Day to Invisible Disabilities Week</li><li class="rv">Short-form clips repurposed from the charity’s podcast</li><li class="rv">Personality-led reels, including “Mic’d Up” behind-the-scenes and blooper content</li><li class="rv">Explainer carousels and timely posts that keep the account useful, not just promotional</li><li class="rv">“Evemas”, a December video series trying out different things that are good for your mental health</li></ol></div></section></div></div></div><nav class="pnav" aria-label="Project navigation"><a href="#socsi">← Socsi Society</a><a href="#projects" class="all">All projects</a><a href="#womens-awards-wales">Women&#x27;s Awards Wales →</a></nav></div>
+<div class="view" data-view="womens-awards-wales" hidden><div class="cs cs-waw aboutwrap"><div class="atitle cs-hero"><div class="cs-wrap cs-herogrid"><div class="cs-hl"><div class="cs-tags rv"><span>Awards campaign</span><span>Instagram, Facebook &amp; LinkedIn</span><span>Jan to Mar 2026</span></div><div class="waw-title rv"><img class="waw-logo" src="img/waw-logo.webp" alt="Women’s Awards Wales logo"><h1>Women’s Awards Wales</h1></div><p class="cs-lede rv">Launching a national awards for Women’s Academy Wales from scratch, from concept to the night itself.</p><div class="cs-mini rv"><div><b data-to="150" data-suf="+">0</b><span>nominations in two weeks</span></div><div><b data-to="150" data-suf="">0</b><span>attendees at the Senedd</span></div><div><b data-to="2" data-suf="nd">0</b><span>ceremony confirmed</span></div></div></div><div class="cs-hr rv"><a class="cs-phone" href="https://www.instagram.com/womensacademywales/" target="_blank" rel="noopener" aria-label="Open Women’s Academy Wales on Instagram"><div class="cs-notch"></div><div class="cs-screen"><div class="cs-scroll slow"><div class="ig-status"></div><img class="cs-feed" src="img/waw-ig.webp" alt="Women’s Academy Wales Instagram posts from the January to March 2026 awards campaign"></div></div></a><span class="cs-iglink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>View on Instagram ↗</span><div class="cs-float f1"><b>Senedd</b><span>March 2026</span></div><div class="cs-float f2"><b>150+</b><span>nominations</span></div></div></div><button class="down adown" aria-label="Scroll down to the project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel cs-panel"><section class="cs-problem"><div class="cs-wrap"><p class="cs-kicker rv">The brief</p><h2 class="cs-big"><span class="rv">A national awards.</span> <span class="rv">Built from scratch.</span> <span class="rv">In a short window.</span></h2><p class="cs-body rv">Launch a national awards for Women’s Academy Wales from scratch, and drive nominations, attendance and engagement in a short window.</p></div></section><section class="cs-results"><div class="cs-wrap"><div class="cs-rhead rv"><p class="cs-kicker dark">The results</p></div><div class="cs-stats"><div class="cs-stat rv"><b data-to="150" data-suf="+">0+</b><span class="l">nominations</span><span class="d">In just two weeks</span></div><div class="cs-stat rv"><b data-to="150" data-suf="">0</b><span class="l">attendees</span><span class="d">At the Senedd, March 2026</span></div><div class="cs-stat wide2 rv"><b>The First Minister of Wales</b><span class="l">spoke at the ceremony</span></div><div class="cs-stat wide rv"><b>A second ceremony</b><span class="l">has now been confirmed</span></div></div></div></section><section class="cs-approach"><div class="cs-wrap cs-two"><div class="cs-sticky"><p class="cs-kicker rv">Strategy</p><h2 class="cs-h rv">I led the campaign end to end, from concept to the night itself</h2></div><ol class="cs-list"><li class="rv">Campaign concept and key messaging</li><li class="rv">Audience research and targeting</li><li class="rv">Content pillars to keep messaging consistent across platforms</li><li class="rv">A staged social rollout across Instagram, Facebook and LinkedIn</li><li class="rv">Email campaigns to drive nominations and ticket sales</li><li class="rv">Event promotion building up to the ceremony</li></ol></div></section><section class="cs-work"><div class="cs-wrap"><p class="cs-kicker rv">The work</p><p class="cs-body rv" style="margin-bottom:28px">I designed the full brand system (colours, fonts and visual identity), then built every touchpoint from it:</p><div class="cs-chips"><span class="rv">Award graphics</span><span class="rv">Social content for Instagram, Facebook and LinkedIn</span><span class="rv">Email campaigns</span><span class="rv">Event branding and on-the-night content</span><span class="rv">The event brochure</span><span class="rv">The physical awards and certificates</span></div></div></section></div></div></div><nav class="pnav" aria-label="Project navigation"><a href="#hidden-strength">← Hidden Strength</a><a href="#projects" class="all">All projects</a><a href="#womens-academy-wales">Women&#x27;s Academy Wales →</a></nav></div>
+<div class="view" data-view="womens-academy-wales" hidden><div class="cs cs-wacw aboutwrap"><div class="atitle cs-hero"><div class="cs-wrap cs-herogrid"><div class="cs-hl"><div class="cs-tags rv"><span>Marketing and Events Manager</span><span>Instagram, Facebook &amp; LinkedIn</span><span>Sep 2025 to Jun 2026</span></div><div class="waw-title rv"><img class="waw-logo wl" src="img/wacw-logo-tile.webp" alt="Women’s Academy Wales logo"><h1>Women’s Academy Wales</h1></div><p class="cs-lede rv">Social media and community events for a network creating spaces for connection, confidence and professional development.</p><div class="cs-mini rv"><div><b data-to="498" data-suf="%">0</b><span>more LinkedIn impressions</span></div><div><b data-to="1000" data-suf="+">0</b><span>LinkedIn followers, up from 300</span></div><div><b>All</b><span>events sold out</span></div></div></div><div class="cs-hr rv"><a class="cs-phone" href="https://www.instagram.com/womensacademywales/" target="_blank" rel="noopener" aria-label="Open Women’s Academy Wales on Instagram"><div class="cs-notch"></div><div class="cs-screen"><div class="cs-scroll slower"><div class="ig-status"></div><img class="cs-feed" src="img/wacw-ig.webp" alt="Women’s Academy Wales Instagram posts from September 2025 to June 2026"></div></div></a><span class="cs-iglink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>View on Instagram ↗</span><div class="cs-float f1"><b>Sold out</b><span>every event</span></div><div class="cs-float f2"><b>+498%</b><span>LinkedIn impressions</span></div></div></div><button class="down adown" aria-label="Scroll down to the project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel cs-panel"><section class="cs-problem"><div class="cs-wrap"><p class="cs-kicker rv">The role</p><h2 class="cs-big"><span class="rv">Online awareness,</span> <span class="rv">turned into people</span> <span class="rv">in the room.</span></h2><p class="cs-body rv">Women’s Academy Wales creates spaces for connection, confidence and professional development through in-person events. As Marketing and Events Manager (September 2025 to June 2026), I had full creative and strategic ownership of their social media across Instagram, Facebook and LinkedIn, tailoring content and messaging to each platform and audience.</p></div></section><section class="cs-results"><div class="cs-wrap"><div class="cs-rhead rv"><p class="cs-kicker dark">The results</p></div><div class="cs-stats"><div class="cs-stat rv"><b data-to="498" data-suf="%">0%</b><span class="l">increase in LinkedIn impressions</span></div><div class="cs-stat rv"><b data-to="1000" data-suf="+">0+</b><span class="l">LinkedIn followers</span><span class="d">Up from 300 in 6 months</span></div><div class="cs-stat wide rv"><b>All events sold out</b></div></div></div></section><section class="cs-approach"><div class="cs-wrap cs-two"><div class="cs-sticky"><p class="cs-kicker rv">Driving attendance</p><h2 class="cs-h rv">My job was to turn online awareness into people in the room at:</h2></div><div><ol class="cs-list"><li class="rv">Retreats</li><li class="rv">Networking events</li><li class="rv">Open mic nights</li><li class="rv">Speaking events</li><li class="rv">Social and community events</li></ol><p class="cs-body rv" style="margin-top:28px">Alongside social, I planned and ran email campaigns to promote events, re-engage the existing community and keep members in the loop.</p></div></div></section><section class="cs-work"><div class="cs-wrap"><div class="cs-cards"><div class="cs-card rv"><p class="cs-kicker">One brand, three voices</p><p>All 3 co-founders run their own businesses with their own personal brands. I worked closely with them so the content reflected their vision and built each founder’s visibility alongside the organisation’s.</p></div><div class="cs-card rv"><p class="cs-kicker">End to end</p><p>I handled the whole process, from campaign planning, content creation and copywriting to scheduling and platform management.</p></div></div></div></section></div></div></div><nav class="pnav" aria-label="Project navigation"><a href="#womens-awards-wales">← Women&#x27;s Awards Wales</a><a href="#projects" class="all">All projects</a><a href="#believe">Believe Organ Donor Support →</a></nav></div>
+<div class="view" data-view="believe" hidden><div class="cs cs-bel aboutwrap"><div class="atitle cs-hero"><div class="cs-wrap cs-herogrid"><div class="cs-hl"><div class="cs-tags rv"><span>Social media &amp; campaign support</span><span>TikTok, Instagram &amp; Facebook</span><span>Sep to Dec 2025</span></div><h1 class="cs-word bel-word rv"><img src="img/believe-logo.webp" alt="Believe Organ Donor Support"></h1><p class="cs-lede rv">Building awareness and getting people to the launch of the charity’s Organ Donation Garden.</p><div class="cs-mini rv"><div><b data-to="3" data-suf="">0</b><span>platforms</span></div><div><b data-to="2" data-suf="">0</b><span>campaigns</span></div><div><b>ITV</b><span>and national news coverage</span></div></div></div><div class="cs-hr rv"><a class="cs-phone" href="https://www.instagram.com/believe_ods/" target="_blank" rel="noopener" aria-label="Open Believe Organ Donor Support on Instagram"><div class="cs-notch"></div><div class="cs-screen"><div class="cs-scroll slower"><div class="ig-status"></div><img class="cs-feed" src="img/believe-ig.webp" alt="Believe Organ Donor Support Instagram posts from September to December 2025"></div></div></a><span class="cs-iglink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>View on Instagram ↗</span><div class="cs-float f1"><b>Mayor</b><span>of Cardiff attended</span></div><div class="cs-float f2"><b>ITV</b><span>and national news</span></div></div></div><button class="down adown" aria-label="Scroll down to the project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel cs-panel"><section class="cs-problem"><div class="cs-wrap"><p class="cs-kicker rv">The role</p><h2 class="cs-big"><span class="rv">Build awareness.</span> <span class="rv">Drive engagement.</span> <span class="rv">Get people to the launch.</span></h2><p class="cs-body rv">I worked alongside the CEO and another social media manager to build Believe’s presence on TikTok, Instagram and Facebook in the lead-up to the launch of their Organ Donation Garden.</p><p class="cs-body rv" style="margin-top:18px">I created TikToks, Instagram content and Facebook posts to build awareness, drive engagement and get people to the launch. A key part of the role was developing the Organ Donation Week campaign alongside the wider launch promotion.</p></div></section><section class="cs-results"><div class="cs-wrap"><div class="cs-rhead rv"><p class="cs-kicker dark">The results</p><p class="cs-rsub">The campaign took the event to a much wider audience.</p></div><div class="cs-stats"><div class="cs-stat rv"><b>The Mayor of Cardiff</b><span class="l">attended the launch</span></div><div class="cs-stat rv"><b>ITV and national news</b><span class="l">covered the launch</span></div></div></div></section><section class="cs-approach"><div class="cs-wrap cs-two"><div class="cs-sticky"><p class="cs-kicker rv">Campaigns</p><h2 class="cs-h rv">Two campaigns, one launch</h2></div><ol class="cs-list"><li class="rv">Organ Donation Week</li><li class="rv">Organ Donation Garden launch</li></ol></div></section><section class="cs-work"><div class="cs-wrap"><p class="cs-kicker rv">Platforms and content</p><div class="cs-chips"><span class="rv">TikTok</span><span class="rv">Instagram</span><span class="rv">Facebook</span><span class="rv">Short-form video</span><span class="rv">Social posts</span><span class="rv">Campaign content</span><span class="rv">Event promotion</span></div></div></section></div></div></div><nav class="pnav" aria-label="Project navigation"><a href="#womens-academy-wales">← Women&#x27;s Academy Wales</a><a href="#projects" class="all">All projects</a><a href="#socsi">Socsi Society →</a></nav></div>
+<div class="view" data-view="skills" hidden><div class="skwrap" id="skwrap"><div class="sk-stage" id="skstage" aria-label="Skills"><div class="sr">Skills. Creative and design: Canva design, branding and visual identity, photo and video editing, cohesive visual content. Social media: scheduling and posting, engaging captions, strategy and ideas, content calendars, community engagement. Events: planning and timelines, on-the-day coordination, online and offline promotion, RSVPs and social coverage. Organisational: time management, working independently, client communication, multitasking across projects. Tools: TikTok, Instagram, Facebook, LinkedIn, Canva, CapCut, Microsoft 365, HubSpot, Pipedrive.</div><h1 class="sk-title"><span class="a">what’s in my</span><span class="b">bag of skills</span></h1><p class="sk-hint">scroll to tip it out ↓</p><div class="sk-bag" id="skbag"><img src="img/skills-bag.webp" alt="Evie’s pink leather bag" draggable="false"></div><div class="sk-item sk-camera" data-i="0" data-d="11,25,-10,20" data-m="22,30,-9,26"><img src="img/sk-canon.webp" alt="Canon IXUS digicam" draggable="false"></div><div class="sk-note" data-i="0" data-d="31,24,left" data-m="70,30,left"><b>creative &amp; design</b><span>Canva design</span><span>Branding &amp; visual identity</span><span>Photo &amp; video editing</span><span>Cohesive visual content</span></div><div class="sk-item sk-star1" data-i="1" data-d="30,10,14,7" data-m="94,33,14,7"><img src="img/stk-d.webp" alt=""></div><div class="sk-item sk-phone" data-i="2" data-d="88,31,7,13" data-m="82,47,7,14"><a class="skphone" href="https://www.instagram.com/eviepalmerjones/" target="_blank" rel="noopener" aria-label="Evie’s Instagram, @eviepalmerjones"><span class="scr"><img src="img/epj-ig.webp" alt="" draggable="false"></span><i class="notch"></i></a></div><div class="sk-note" data-i="2" data-d="73,31,right" data-m="33,47,right"><b>social media</b><span>Scheduling &amp; posting</span><span>Engaging captions</span><span>Strategy &amp; ideas</span><span>Content calendars</span><span>Community engagement</span></div><div class="sk-item sk-ig" data-i="3" data-d="40,55,-8,8" data-m="10,88,-8,10"><img src="img/tool-instagram.webp" alt="Instagram"></div><div class="sk-item sk-planner" data-i="4" data-d="11,70,-7,15" data-m="19,62,-6,17"><svg viewBox="0 0 170 210" aria-hidden="true"><rect x="16" y="6" width="150" height="198" rx="10" fill="#fff2f7" stroke="#c96f98" stroke-width="2"/>
+<circle cx="40" cy="30" r="10" fill="#f6a5c8" opacity=".85"/><circle cx="85" cy="30" r="14" fill="#b9a2f0" opacity=".85"/><circle cx="130" cy="30" r="10" fill="#ffd27a" opacity=".85"/><circle cx="55" cy="70" r="14" fill="#8fd0ff" opacity=".85"/><circle cx="100" cy="70" r="10" fill="#f6a5c8" opacity=".85"/><circle cx="145" cy="70" r="14" fill="#a8e6b8" opacity=".85"/><circle cx="40" cy="110" r="10" fill="#ffd27a" opacity=".85"/><circle cx="85" cy="110" r="14" fill="#f6a5c8" opacity=".85"/><circle cx="130" cy="110" r="10" fill="#b9a2f0" opacity=".85"/><circle cx="55" cy="150" r="14" fill="#8fd0ff" opacity=".85"/><circle cx="100" cy="150" r="10" fill="#ffd27a" opacity=".85"/><circle cx="145" cy="150" r="14" fill="#f6a5c8" opacity=".85"/><circle cx="40" cy="190" r="10" fill="#a8e6b8" opacity=".85"/><circle cx="85" cy="190" r="14" fill="#b9a2f0" opacity=".85"/><circle cx="130" cy="190" r="10" fill="#f6a5c8" opacity=".85"/>
+<rect x="48" y="84" width="88" height="34" rx="4" fill="#fff" stroke="#c96f98"/><text x="92" y="107" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="2" fill="#7a0a3d">AGENDA</text>
+<rect x="138" y="6" width="8" height="198" fill="#7fb6e8" opacity=".9"/>
+<rect x="6" y="18" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="36" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="54" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="72" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="90" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="108" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="126" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="144" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="162" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/><rect x="6" y="180" width="20" height="7" rx="3.5" fill="none" stroke="#b9a07a" stroke-width="3"/></svg></div><div class="sk-note" data-i="4" data-d="27,73,left" data-m="67,62,left"><b>organisational</b><span>Time management</span><span>Working independently</span><span>Client communication</span><span>Multitasking across projects</span></div><div class="sk-item sk-tiktok" data-i="5" data-d="50,53,6,8" data-m="25,88,6,10"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#111"/><path d="M58 22 C60 34 68 40 78 41 V52 C70 52 64 49 58 45 V64 C58 76 49 84 38 84 C27 84 19 76 19 65 C19 53 29 45 41 46 V57 C35 56 30 60 30 65 C30 70 34 74 38 74 C43 74 47 70 47 64 V22 Z" fill="#fff"/><path d="M56 20 C58 32 66 38 76 39" fill="none" stroke="#25f4ee" stroke-width="3" opacity=".8"/></svg></div><div class="sk-item sk-ticket" data-i="6" data-d="87,73,7,20" data-m="80,77,6,24"><img src="img/sk-ticket.webp" alt="Admit One ticket roll" draggable="false"></div><div class="sk-note" data-i="6" data-d="72,77,right" data-m="33,77,right"><b>events</b><span>Planning &amp; timelines</span><span>On-the-day coordination</span><span>Online &amp; offline promotion</span><span>RSVPs &amp; social coverage</span></div><div class="sk-item sk-canva" data-i="7" data-d="60,55,-5,8" data-m="40,88,-5,10"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="url(#cvg)"/><defs><linearGradient id="cvg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7d2ae8"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#00c4cc"/></linearGradient></defs><text x="50" y="61" text-anchor="middle" font-family="Brush Script MT,Pinyon Script,cursive" font-style="italic" font-size="30" fill="#fff">Canva</text></svg></div><div class="sk-item sk-osmo" data-i="8" data-d="22,40,9,8" data-m="6,41,10,8"><img src="img/sk-osmo.webp" alt="DJI Osmo Pocket" draggable="false"></div><div class="sk-item sk-star2" data-i="9" data-d="70,10,-12,7" data-m="95,22,-12,7"><img src="img/p1-star44.webp" alt=""></div><div class="sk-item sk-facebook" data-i="10" data-d="38,69,9,7" data-m="55,88,9,10"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#1877f2"/><path d="M56 86 V56 H66 L68 44 H56 V37 C56 33 58 31 62 31 H68 V20 C66 20 61 19 56 19 C46 19 42 25 42 35 V44 H32 V56 H42 V86 Z" fill="#fff"/></svg></div><div class="sk-item sk-airpods" data-i="11" data-d="29,55,-9,11" data-m="10,13,-10,13"><img src="img/sk-airpods.webp" alt="AirPods Max" draggable="false"></div><div class="sk-item sk-capcut" data-i="12" data-d="50,68,-4,13" data-m="13,96.5,-4,14"><span class="pill"><img src="img/tool-capcut.webp" alt="CapCut"></span></div><div class="sk-item sk-linkedin" data-i="13" data-d="62,69,-7,7" data-m="70,88,-7,10"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#0a66c2"/><rect x="22" y="40" width="12" height="38" fill="#fff"/><circle cx="28" cy="28" r="7" fill="#fff"/><path d="M44 40 H55 V46 C58 41 63 39 69 39 C78 39 82 45 82 55 V78 H70 V58 C70 52 68 49 63 49 C58 49 56 53 56 58 V78 H44 Z" fill="#fff"/></svg></div><div class="sk-item sk-mic" data-i="14" data-d="9,45,-6,13" data-m="88,13,8,15"><img src="img/sk-mic.webp" alt="DJI Mic Mini" draggable="false"></div><div class="sk-item sk-m365" data-i="15" data-d="41,83,3,16" data-m="37,96.5,3,18"><span class="pill"><img src="img/tool-m365.webp" alt="Microsoft 365"></span></div><div class="sk-item sk-ipad" data-i="16" data-d="95,52,11,9" data-m="25,17,10,10"><img src="img/sk-ipad.webp" alt="pink iPad" draggable="false"></div><div class="sk-item sk-hubspot" data-i="17" data-d="59,84,-3,13" data-m="62,96.5,-3,14"><span class="pill"><img src="img/tool-hubspot.webp" alt="HubSpot"></span></div><div class="sk-item sk-owala" data-i="18" data-d="71,52,9,7" data-m="95,64,-6,6"><img src="img/sk-owala.webp" alt="Owala water bottle" draggable="false"></div><div class="sk-item sk-star3" data-i="19" data-d="97,90,18,6" data-m="96,48,18,6"><img src="img/p1-star43.webp" alt=""></div><div class="sk-item sk-pipedrive" data-i="20" data-d="50,94,2,13" data-m="87,96.5,2,14"><span class="pill"><img src="img/tool-pipedrive.webp" alt="Pipedrive"></span></div><div class="sk-item sk-glasses" data-i="21" data-d="27,90,-5,13" data-m="88,87.5,-4,15"><img src="img/sk-glasses.webp" alt="tortoiseshell glasses" draggable="false"></div><div class="sk-item sk-gum" data-i="22" data-d="64,95,6,12" data-m="52,23,6,15"><img src="img/sk-gum.webp" alt="Extra spearmint gum" draggable="false"></div><div class="sk-item sk-star4" data-i="23" data-d="3,58,-20,6" data-m="4,83,-20,6"><img src="img/stk-a.webp" alt=""></div><div class="sk-note tools" data-i="tools" data-d="50,41,down" data-m="50,82,down"><b>tools of the trade</b><span>TikTok · Instagram · Facebook · LinkedIn</span><span>Canva · CapCut · Microsoft 365</span><span>HubSpot · Pipedrive</span></div><p class="sk-end">tap the phone for my Instagram ✦</p></div></div></div>
+<div class="view" data-view="events" hidden><div class="cs cs-ev aboutwrap" id="cs-events"><div class="atitle cs-hero"><div class="cs-wrap ev-hero"><div class="cs-hl"><div class="cs-tags rv"><span>Planned</span><span>Delivered</span><span>Supported</span></div><h1 class="ev-title rv">Events</h1><p class="cs-lede rv">From networking evenings and open mic nights to a national awards ceremony, I plan, promote and run events that bring people together.</p><div class="cs-mini rv"><div><b data-to="10">0</b><span>planned &amp; delivered</span></div><div><b data-to="7">0</b><span>supported</span></div><div><b data-to="150">0</b><span>award nominations in two weeks</span></div></div></div></div><button class="down adown" aria-label="Scroll down to the events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="story"><div class="longpanel cs-panel ev-panel"><section class="ev-feats"><div class="cs-wrap"><p class="cs-kicker rv">Highlights</p><h2 class="cs-big"><span class="rv">Big nights,</span> <span class="rv">small details,</span> <span class="rv">and everything in between.</span></h2><div class="ev-feats-grid"><article class="ev-feat rv"><div class="ev-ftext"><p class="cs-kicker rv">Planned &amp; delivered · 2026</p><h3 class="ev-fh rv">Women&#x27;s Awards Wales</h3><p class="cs-body rv">I led the campaign for a national awards ceremony from start to finish, from the branding right through to designing the awards themselves. The First Minister of Wales spoke on the night, and a second ceremony is already confirmed.</p><div class="ev-fstats rv"><div><b>150</b><span>nominations in two weeks</span></div><div><b>2nd</b><span>ceremony confirmed</span></div></div></div></article><article class="ev-feat rv"><div class="ev-ftext"><p class="cs-kicker rv">Supported · Autumn 2025</p><h3 class="ev-fh rv">Believe Memorial Garden Launch</h3><p class="cs-body rv">I ran the social campaign for the launch of Believe Organ Donor Support&#x27;s memorial garden, which went on to be covered by ITV and national news.</p><div class="ev-fstats rv"><div><b>ITV</b><span>and national news coverage</span></div></div></div></article><article class="ev-feat rv"><div class="ev-ftext"><p class="cs-kicker rv">Planned &amp; hosted · Nov 2026</p><h3 class="ev-fh rv">Inside the Charity Sector</h3><p class="cs-body rv">My first time chairing a panel. I planned and hosted a careers event for Socsi Society, bringing in people from the charity sector to show students how to get into it.</p></div></article></div></div></section><section class="ev-group"><div class="cs-wrap"><div class="ev-ghead"><p class="cs-kicker rv">Planned &amp; delivered</p><p class="ev-gsub rv">Events I organised and ran</p></div><ul class="ev-tickets"><li class="tk tk-plan rv" style="transition-delay:0.00s;--r:-1.2deg"><div class="tk-main"><span class="tk-when">Summer 2025</span><b>Summer Social</b><span class="tk-org">Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.08s;--r:0.8deg"><div class="tk-main"><span class="tk-when">Sept 2025</span><b>Reignite Retreat</b><span class="tk-org">Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.16s;--r:-0.4deg"><div class="tk-main"><span class="tk-when">Nov 2025</span><b>November Networking</b><span class="tk-org">Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.00s;--r:1.1deg"><div class="tk-main"><b>Winter Social</b><span class="tk-org">Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.08s;--r:-0.9deg"><div class="tk-main"><b>Open Mic Night</b><span class="tk-org">Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.16s;--r:0.5deg"><div class="tk-main"><span class="tk-when">2026</span><b>Women&#x27;s Awards Wales</b><span class="tk-org">National awards ceremony</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.00s;--r:-1.2deg"><div class="tk-main"><span class="tk-when">Mar 2026</span><b>International Women&#x27;s Day</b><span class="tk-org">NatWest x Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.08s;--r:0.8deg"><div class="tk-main"><b>Open Mic Night 2</b><span class="tk-org">Women&#x27;s Academy Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.16s;--r:-0.4deg"><div class="tk-main"><span class="tk-when">2026</span><b>Awards Reunion Celebration</b><span class="tk-org">Women&#x27;s Awards Wales</span></div></li><li class="tk tk-plan rv" style="transition-delay:0.00s;--r:1.1deg"><div class="tk-main"><span class="tk-when">Nov 2026</span><b>Inside the Charity Sector panel</b><span class="tk-org">Socsi Society · planned &amp; hosted</span></div></li></ul></div></section><section class="ev-group"><div class="cs-wrap"><div class="ev-ghead"><p class="cs-kicker rv">Supported</p><p class="ev-gsub rv">Events I helped promote, cover or run on the day</p></div><ul class="ev-tickets"><li class="tk tk-sup rv" style="transition-delay:0.00s;--r:-1.2deg"><div class="tk-main"><b>Mastering Diversity Conference</b><span class="tk-org">2025</span></div></li><li class="tk tk-sup rv" style="transition-delay:0.08s;--r:0.8deg"><div class="tk-main"><b>Zokit Expo Cardiff</b><span class="tk-org">Business expo</span></div></li><li class="tk tk-sup rv" style="transition-delay:0.16s;--r:-0.4deg"><div class="tk-main"><span class="tk-when">Autumn 2025</span><b>Memorial Garden Launch</b><span class="tk-org">Believe Organ Donor Support</span></div></li><li class="tk tk-sup rv" style="transition-delay:0.00s;--r:1.1deg"><div class="tk-main"><span class="tk-when">2026</span><b>Sporting Club Lunch with Warren Gatland</b><span class="tk-org">BulliesOut</span></div></li><li class="tk tk-sup rv" style="transition-delay:0.08s;--r:-0.9deg"><div class="tk-main"><span class="tk-when">Mar 2026</span><b>International Women&#x27;s Day</b><span class="tk-org">SheWho UK</span></div></li><li class="tk tk-sup rv" style="transition-delay:0.16s;--r:0.5deg"><div class="tk-main"><span class="tk-when">Mar 2026</span><b>International Women&#x27;s Day</b><span class="tk-org">BulliesOut</span></div></li><li class="tk tk-sup rv" style="transition-delay:0.00s;--r:-1.2deg"><div class="tk-main"><span class="tk-when">Dec 2026</span><b>Christmas Ball</b><span class="tk-org">Socsi Society · sold out in a day</span></div></li></ul></div></section><section class="ev-group"><div class="cs-wrap"><div class="ev-ghead"><p class="cs-kicker rv">Took part</p><p class="ev-gsub rv">Off the clipboard</p></div><ul class="ev-tickets"><li class="tk tk-took rv" style="transition-delay:0.00s;--r:-1.2deg"><div class="tk-main"><b>Cardiff Half Marathon</b><span class="tk-org">Ran for charity · £500 raised</span></div></li></ul></div></section><section class="ev-cta"><div class="cs-wrap"><h2 class="cs-big rv">Planning something?</h2><a class="ev-btn rv" href="#contact">Let’s talk ↗</a></div></section></div></div><div class="sr">Events. Planned and delivered: Summer Social, Women's Academy Wales; Reignite Retreat, Women's Academy Wales; November Networking, Women's Academy Wales; Winter Social, Women's Academy Wales; Open Mic Night, Women's Academy Wales; Women's Awards Wales, National awards ceremony; International Women's Day, NatWest x Women's Academy Wales; Open Mic Night 2, Women's Academy Wales; Awards Reunion Celebration, Women's Awards Wales; Inside the Charity Sector panel, Socsi Society · planned & hosted. Supported: Mastering Diversity Conference, 2025; Zokit Expo Cardiff, Business expo; Memorial Garden Launch, Believe Organ Donor Support; Sporting Club Lunch with Warren Gatland, BulliesOut; International Women's Day, SheWho UK; International Women's Day, BulliesOut; Christmas Ball, Socsi Society · sold out in a day. Took part: Cardiff Half Marathon, ran for charity and raised £500.</div></div></div>
+<div class="view" data-view="contact" hidden><div class="ctwrap" id="ctwrap"><div class="ct-stage" id="ctstage"><h1 class="ct-title"><span class="a">get in</span><span class="b">touch</span></h1><p class="ct-hint">scroll to pick up ↓</p><div class="ct-phone" id="ctphone"><img class="ct-body" src="img/nokia.webp" alt="" draggable="false"><div class="ct-screen" id="ctscreen"><div class="ct-bar"><span class="sig"><i></i><i></i><i></i><i></i></span><span>EPJ</span><span class="bat"><i></i></span></div><div class="ct-pg ct-home"><b class="ct-clock" id="ctclock">16:20</b><span class="ct-date" id="ctdate"></span><span class="ct-soft">Menu</span></div><div class="ct-pg ct-menu"><span class="ct-mh">Menu</span><div class="ct-icons"><span class="ic dim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ic on"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="5" fill="#fff"/><rect x="5" y="12" width="7" height="3" rx="1.5" fill="#fff"/><rect x="5" y="22" width="7" height="3" rx="1.5" fill="#fff"/><rect x="5" y="32" width="7" height="3" rx="1.5" fill="#fff"/><circle cx="24" cy="20" r="6" fill="#c2185f"/><path d="M14 36c1.5-6 5.5-8.5 10-8.5s8.5 2.5 10 8.5" fill="#c2185f"/></svg></span><span class="ic dim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></span></div><span class="ct-ml">Contacts</span><span class="ct-soft">Select</span></div><div class="ct-pg ct-card"><span class="ct-mh">Contacts</span><div class="ct-cardin"><img class="ct-av" src="img/about-portrait.webp" alt="Evie Palmer-Jones"><div class="ct-info"><b class="ct-name">Evie Palmer‑Jones</b><span class="ct-role">Creative · Strategy · Events</span><a class="ct-row" data-li href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-1.9 1.2-3.2 2.8-3.2S16.5 11 16.5 13v4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span><em>↗</em></a><a class="ct-row" data-email href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span><em>↗</em></a><a class="ct-row" href="https://www.instagram.com/eviepalmerjones/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>@eviepalmerjones</span><em>↗</em></a></div></div></div></div></div></div></div></div>
+</main>
+<div id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
+<script>
+{
+/* EDIT THESE: your real contact details */
+const CONTACT={email:"your.email@example.com",linkedin:"https://www.linkedin.com/in/evie-palmer-jones-787293316/"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PROJECTS=["socsi","hidden-strength","womens-awards-wales","womens-academy-wales","believe"];
+
+/* contact links */
+$$('a[data-ext="1"],a[data-li]').forEach(a=>{a.href=CONTACT.linkedin;a.target="_blank";a.rel="noopener"});
+$$('a[data-email]').forEach(a=>{a.href="mailto:"+CONTACT.email;a.title=CONTACT.email});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.2});
+
+/* parallax */
+const DEPTH={star:60,cut:34,photo:18,float:26,twinkle:30,logo:14};
+let movers=[];
+function collect(v){movers=[...v.querySelectorAll(".it:not(#p1 .it)")].map(el=>({el,d:DEPTH[[...el.classList].find(c=>DEPTH[c])]||0,pg:el.closest(".pg")})).filter(m=>m.d)}
+let tick=false;
+function frame(){
+ const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ $("#bar").style.transform=`scaleX(${h>0?y/h:0})`;
+ $("#top").classList.toggle("solid",y>30);
+ const cv=document.getElementById("cover"),mn=document.getElementById("p2");
+ if(cv&&!cv.closest("[hidden]")&&matchMedia("not ((max-width:760px) and (orientation:portrait))").matches){
+  const vh=innerHeight,a=Math.min(1,Math.max(0,y/(vh*.45))),b=Math.min(1,Math.max(0,(y-vh*.3)/(vh*.45)));
+  cv.style.opacity=(1-a).toFixed(3);cv.style.pointerEvents=a>.9?"none":"";
+  if(!reduce)document.getElementById("p1").style.transform=`scale(${(1-a*.06).toFixed(3)})`;
+  mn.style.opacity=b.toFixed(3);mn.style.pointerEvents=b>.6?"auto":"none";mn.classList.toggle("in",b>.05);
+ }else if(mn){mn.style.opacity="";mn.style.pointerEvents="";mn.classList.add("in")}
+ if(!reduce){const vc=innerHeight/2;for(const m of movers){const r=m.pg.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;const k=(r.top+r.height/2-vc)/innerHeight;m.el.style.setProperty("--py",(k*m.d*(r.width/1440)).toFixed(1)+"px")}}
+ tick=false;
+}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener("resize",frame);
+
+/* router: each folder opens its own page */
+const views=Object.fromEntries($$(".view").map(v=>[v.dataset.view,v]));
+let current=null;
+function go(){
+ const name=(location.hash||"#home").slice(1);
+ const v=views[name]||views.home;
+ if(v===current)return;
+ const swap=()=>{
+  if(current){current.hidden=true;current.querySelectorAll(".pg").forEach(p=>{p.classList.remove("in");io.unobserve(p)})}
+  v.hidden=false;window.scrollTo(0,0);current=v;
+  requestAnimationFrame(()=>v.querySelectorAll(".pg:not(.menu)").forEach(p=>io.observe(p)));
+  collect(v);frame();
+  const nav=PROJECTS.includes(v.dataset.view)?"projects":v.dataset.view;
+  $$("#links a").forEach(a=>a.classList.toggle("on",a.dataset.v===nav));
+  const t=v.querySelector("section")?.getAttribute("aria-label");document.title=(t&&v.dataset.view!=="home"?t+" | ":"")+"Evie Palmer-Jones";
+ };
+ if(current&&!reduce){current.classList.add("leaving");setTimeout(()=>{current&&current.classList.remove("leaving");swap()},420)}else swap();
+}
+addEventListener("hashchange",go);
+go();
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}});
+
+/* menu */
+const top=$("#top"),burger=$("#burger");
+burger.addEventListener("click",()=>{const o=top.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+$$("#links a").forEach(a=>a.addEventListener("click",()=>{top.classList.remove("open");burger.setAttribute("aria-expanded","false")}));
+
+/* hero mouse parallax */
+if(false){
+ const hero=$("#p1"),hs=[...hero.querySelectorAll(".it")];
+ hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  hs.forEach((el,i)=>{const d=(i+1)*10;el.style.transform=`translate(${(-x*d).toFixed(1)}px,calc(var(--py,0px) + ${(-y*d).toFixed(1)}px)) rotate(var(--r))`})});
+ hero.addEventListener("mouseleave",()=>hs.forEach(el=>el.style.transform=""));
+}
+
+/* chrome silver stars follow the mouse across the cover */
+if(!reduce){
+ const hero=$("#p1");let lx=-99,ly=-99,n=0;
+ const STAR=i=>`<svg viewBox="0 0 100 100"><defs><linearGradient id="cg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d9dde2"/><stop offset=".5" stop-color="#8a9099"/><stop offset=".62" stop-color="#f4f6f8"/><stop offset=".82" stop-color="#a7adb5"/><stop offset="1" stop-color="#ececec"/></linearGradient></defs><path d="M50 3l13.6 30.8 33.4 3.4-25 22.4 7.2 32.9L50 75.6 20.8 92.5 28 59.6 3 37.2l33.4-3.4z" fill="url(#cg${i})" stroke="#6f757d" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 12l8 22-8-5-8 5z" fill="#fff" opacity=".85"/></svg>`;
+ function spawn(x,y){
+  const s=document.createElement("span");s.className="spark";const sz=12+Math.random()*20;
+  s.style.cssText=`left:${x}px;top:${y}px;--s:${sz.toFixed(0)}px;--a:${(Math.random()*72).toFixed(0)}deg;--dx:${((Math.random()-.5)*60).toFixed(0)}px;--dy:${(20+Math.random()*50).toFixed(0)}px`;
+  s.innerHTML=STAR(n++%1000);hero.appendChild(s);s.addEventListener("animationend",()=>s.remove());
+ }
+ function trail(cx,cy){const r=hero.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;if(Math.hypot(x-lx,y-ly)<26)return;lx=x;ly=y;spawn(x,y);if(Math.random()<.35)spawn(x+(Math.random()-.5)*30,y+(Math.random()-.5)*30)}
+ hero.addEventListener("mousemove",e=>trail(e.clientX,e.clientY));
+ hero.addEventListener("touchmove",e=>{const p=e.touches[0];if(p)trail(p.clientX,p.clientY)},{passive:true});
+}
+
+/* scrapbook desktop: scattered, tilted, everything draggable, positions remembered */
+{
+ const desk=$("#desktop"),items=[...desk.querySelectorAll(".dsk")],icons=items.filter(i=>i.classList.contains("mfold"));
+ const wide=()=>matchMedia("(min-width:761px)").matches;
+ const KEY="evie-desk-v3";
+ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+ const id=el=>el.dataset.k;
+ function layout(){
+  items.forEach(el=>el.style.setProperty("--rot",(wide()?el.dataset.r:0)+"deg"));
+  if(!wide()){items.forEach(i=>{i.style.left="";i.style.top=""});return}
+  const W=desk.clientWidth,H=desk.clientHeight;
+  if(W<200||H<200)return;
+  items.forEach(el=>{let p=saved[id(el)];if(!p||!(p[0]>0.005||p[1]>0.005))p=[+el.dataset.x/100,+el.dataset.y/100];
+   el.style.left=Math.min(Math.max(0,p[0]*W),W-el.offsetWidth)+"px";el.style.top=Math.min(Math.max(0,p[1]*H),H-el.offsetHeight)+"px"})
+ }
+ layout();addEventListener("resize",layout);
+ new ResizeObserver(()=>layout()).observe(desk);
+ addEventListener("hashchange",()=>setTimeout(layout,500));
+ const clock=$("#clock");const tick=()=>{const d=new Date();clock.textContent=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+"  "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};tick();setInterval(tick,20000);
+ let drag=null,zTop=10;
+ items.forEach(el=>{
+  el.addEventListener("pointerdown",e=>{if(el.classList.contains("mfold")){icons.forEach(i=>i.classList.remove("sel"));el.classList.add("sel")}
+   if(!wide()||e.button!==0)return;drag={el,sx:e.clientX,sy:e.clientY,ox:el.offsetLeft,oy:el.offsetTop,moved:false};el.setPointerCapture(e.pointerId)});
+  el.addEventListener("pointermove",e=>{if(!drag||drag.el!==el)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+   if(!drag.moved&&Math.hypot(dx,dy)<6)return;if(!drag.moved){el.style.zIndex=++zTop}drag.moved=true;el.classList.add("dragging");
+   el.style.left=Math.min(Math.max(0,drag.ox+dx),desk.clientWidth-el.offsetWidth)+"px";el.style.top=Math.min(Math.max(0,drag.oy+dy),desk.clientHeight-el.offsetHeight)+"px"});
+  el.addEventListener("pointerup",()=>{if(!drag||drag.el!==el)return;el.classList.remove("dragging");
+   if(drag.moved){el.dataset.dragged="1";saved[id(el)]=[el.offsetLeft/desk.clientWidth,el.offsetTop/desk.clientHeight];try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+   drag=null});
+  el.addEventListener("click",e=>{if(el.dataset.dragged){e.preventDefault();e.stopImmediatePropagation();delete el.dataset.dragged}},true);
+ });
+ desk.addEventListener("pointerdown",e=>{if(e.target===desk)icons.forEach(i=>i.classList.remove("sel"))});
+}
+
+/* about story: each panel pins while its parts appear in order */
+const ease=q=>1-Math.pow(1-q,3);
+function storyFrame(){
+ const st=document.querySelector('.view:not([hidden]) .story');if(!st)return;
+ const vh=innerHeight;
+ [st].forEach(ch=>{
+  ch.querySelectorAll(".sp").forEach(sp=>{
+   const r=sp.getBoundingClientRect(),wipe=/wipe/.test(sp.className),len=vh*(wipe?.45:.22);
+   let q=reduce?1:Math.min(1,Math.max(0,(vh*.9-r.top)/len));const k=ease(q);
+   if(sp.classList.contains("wipe-l"))sp.style.clipPath=`inset(0 ${((1-k)*100).toFixed(2)}% 0 0)`;
+   else if(sp.classList.contains("wipe-r"))sp.style.clipPath=`inset(0 0 0 ${((1-k)*100).toFixed(2)}%)`;
+   else if(sp.classList.contains("slide")){const dir=+(sp.dataset.dir||1);sp.style.opacity=k.toFixed(3);sp.style.transform=`translateX(${((1-k)*12*dir).toFixed(2)}%) rotate(${((1-k)*4*dir).toFixed(2)}deg)`}
+   else if(sp.classList.contains("star")){sp.style.opacity=k.toFixed(3);sp.style.transform=`rotate(var(--r)) scale(${(.3+.7*k).toFixed(3)})`}
+   else{sp.style.opacity=k.toFixed(3);sp.style.transform=`translateY(${((1-k)*18).toFixed(1)}px)`}
+  });
+  const h=ch.querySelector(".shint");if(h)h.style.opacity=scrollY>40?0:1;
+ });
+}
+addEventListener("scroll",()=>requestAnimationFrame(storyFrame),{passive:true});
+addEventListener("resize",storyFrame);addEventListener("hashchange",()=>setTimeout(storyFrame,450));
+storyFrame();
+
+/* about title fades as the story scrolls over it */
+function aboutFade(){const a=document.querySelector(".view:not([hidden]) .atitle");if(!a)return;
+ const k=Math.min(1,Math.max(0,scrollY/(innerHeight*.55)));a.style.opacity=(1-k).toFixed(3);if(!reduce)a.firstElementChild.style.transform=`scale(${(1-k*.06).toFixed(3)})`}
+addEventListener("scroll",()=>requestAnimationFrame(aboutFade),{passive:true});addEventListener("hashchange",()=>setTimeout(aboutFade,450));aboutFade();
+$$(".adown").forEach(btn=>btn.addEventListener("click",()=>{const s=btn.closest(".aboutwrap").querySelector(".story");window.scrollTo({top:s.getBoundingClientRect().top+scrollY-64,behavior:reduce?"auto":"smooth"})}));
+
+/* case study reveals + counters */
+{
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;cio.unobserve(el);el.classList.add("in");
+  el.querySelectorAll("[data-to]").forEach(n=>{const to=+n.dataset.to,suf=n.dataset.suf||"";if(reduce){n.textContent=to.toLocaleString("en-GB")+suf;return}
+   const t0=performance.now(),d=1700;const st=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));n.textContent=v.toLocaleString("en-GB")+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+ }),{threshold:.18,rootMargin:"0px 0px -6% 0px"});
+ const arm=()=>document.querySelectorAll('.view:not([hidden]) .cs .rv:not(.in)').forEach(el=>cio.observe(el));
+ addEventListener("hashchange",()=>setTimeout(arm,450));arm();
+}
+
+/* skills: the bag flips and everything falls out */
+{
+ const wrap=document.getElementById("skwrap");
+ if(wrap){
+  const stage=document.getElementById("skstage"),bag=document.getElementById("skbag");
+  const items=[...stage.querySelectorAll(".sk-item")],notes=[...stage.querySelectorAll(".sk-note")];
+  const N=items.length,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  const eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eOut=t=>1-Math.pow(1-t,3);
+  const bounce=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+  const ARR={up:"M26 2 C30 14 30 26 24 40 M18 10 L26 2 L32 11",down:"M26 50 C22 38 22 26 28 12 M20 42 L26 50 L33 42",left:"M2 26 C14 22 26 22 40 28 M10 19 L2 26 L10 33",right:"M50 26 C38 22 26 22 12 28 M42 19 L50 26 L42 33"};
+  notes.forEach(n=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 52 52");s.classList.add("arr");const p=document.createElementNS("http://www.w3.org/2000/svg","path");s.appendChild(p);n.appendChild(s);n._arr=s;n._p=p});
+  const T0=.25,STEP=.022,DUR=.15;
+  function layout(){const W=stage.clientWidth,H=stage.clientHeight;return {W,H,m:Math.min(W,H),mob:W/H<.75}}
+  function pos(el,L){const v=(L.mob?el.dataset.m:el.dataset.d).split(",");return v}
+  function frame(){
+   if(wrap.closest("[hidden]"))return;
+   const L=layout(),r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-L.H;
+   let p=clamp((64-r.top)/span,0,1);if(reduce)p=1;
+   // bag: lifts, flips upside down with a shake
+   const q=eIO(clamp((p-.05)/.17,0,1));
+   const bs=lerp(L.mob?.55:.44,L.mob?.3:.32,q)*L.m*(L.mob?1.4:1);
+   const bx=L.W*.5,by=lerp(L.H*(L.mob?.55:.6),L.H*(L.mob?.11:.2),q);
+   const shake=(p>.2&&p<.62)?Math.sin(p*160)*4*(1-clamp((p-.2)/.42,0,1)):0;
+   bag.style.width=bs+"px";
+   bag.style.transform=`translate(${bx-bs/2}px,${by-bs*.58}px) rotate(${180*q+shake}deg)`;
+   const mouthX=bx,mouthY=by+bs*.24*q;
+   stage.querySelector(".sk-title").style.opacity=1-clamp((p-.03)/.12,0,1);
+   stage.querySelector(".sk-hint").style.opacity=p>.02?0:1;
+   stage.querySelector(".sk-end").style.opacity=p>.96?1:0;
+   items.forEach((el,i)=>{
+    const [fx,fy,fr,fs]=pos(el,L).map(Number);const t0=T0+i*STEP;
+    const k=clamp((p-t0)/DUR,0,1);const w=fs/100*L.m*(L.mob?1.35:1);
+    el.style.width=w+"px";
+    const tx=fx/100*L.W,ty=fy/100*L.H;
+    const x=lerp(mouthX,tx,eOut(k)),y=lerp(mouthY,ty,bounce(k));
+    const sc=lerp(.25,1,eOut(Math.min(1,k*1.6)));const rot=lerp((i%2?-1:1)*160,fr,eOut(k));
+    el.style.opacity=k>0?1:0;
+    el.style.transform=`translate(${x-w/2}px,${y-el.offsetHeight/2}px) rotate(${rot}deg) scale(${sc})`;
+    el.classList.toggle("done",k>=1);
+   });
+   notes.forEach(n=>{
+    const v=pos(n,L);const fx=+v[0],fy=+v[1],dir=v[2];
+    const idx=n.dataset.i==="tools"?N-1:+n.dataset.i;const t0=(n.dataset.i==="tools"?T0+(N-1)*STEP:T0+idx*STEP)+DUR;
+    const k=clamp((p-t0)/.06,0,1);
+    const w=n.offsetWidth,h=n.offsetHeight;
+    n.style.opacity=k;n.style.transform=`translate(${fx/100*L.W-w/2}px,${fy/100*L.H-h/2+(1-k)*14}px) rotate(${(+n.dataset.i||0)%2?1.5:-1.5}deg)`;
+    const a=n._arr,pth=n._p;pth.setAttribute("d",ARR[dir]);
+    if(dir==="up"){a.style.left="50%";a.style.top="-56px";a.style.marginLeft="-26px"}
+    if(dir==="down"){a.style.left="50%";a.style.bottom="-56px";a.style.top="auto";a.style.marginLeft="-26px"}
+    if(dir==="left"){a.style.left="-58px";a.style.top="10px"}
+    if(dir==="right"){a.style.right="-58px";a.style.left="auto";a.style.top="10px"}
+    const len=90;pth.style.strokeDasharray=len;pth.style.strokeDashoffset=len*(1-k);
+   });
+  }
+  addEventListener("scroll",()=>requestAnimationFrame(frame),{passive:true});
+  addEventListener("resize",frame);addEventListener("hashchange",()=>setTimeout(frame,450));
+  if(document.fonts)document.fonts.ready.then(frame);
+  frame();
+ }
+}
+
+
+/* contact: zoom into the nokia */
+{
+ const wrap=document.getElementById("ctwrap");
+ if(wrap){
+  const stage=document.getElementById("ctstage"),ph=document.getElementById("ctphone"),scr=document.getElementById("ctscreen");
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const tick=()=>{const d=new Date();document.getElementById("ctclock").textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});document.getElementById("ctdate").textContent=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
+  tick();setInterval(tick,20000);
+  function frame(){
+   if(wrap.closest("[hidden]"))return;
+   const W=stage.clientWidth,H=stage.clientHeight,r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-H;
+   let p=clamp((64-r.top)/span,0,1);if(reduce)p=1;
+   const mob=W/H<.75;stage.classList.toggle("mob",mob);const phH=Math.min(H*.7,W*1.45),phW=phH*262/683,sw=phW*.718;
+   const TW=Math.min(W*(mob?.98:.9),H*.86*1.232),S=TW/sw;
+   const q=eIO(clamp((p-.08)/.36,0,1));
+   const sc=lerp(1,S,q);
+   const oy=lerp(H*.61-phH/2+.327*phH,H/2,q),w=phW*sc;
+   ph.style.width=w+"px";
+   ph.style.transform=`translate(${W/2-w/2}px,${oy-.327*phH*sc}px)`;
+   scr.dataset.pg=p<.5?"home":p<.68?"menu":"card";
+   const f=1-clamp(q*3,0,1);
+   stage.querySelector(".ct-title").style.opacity=f;
+   stage.querySelector(".ct-hint").style.opacity=p>.02?0:1;
+  }
+  addEventListener("scroll",()=>requestAnimationFrame(frame),{passive:true});
+  addEventListener("resize",frame);addEventListener("hashchange",()=>setTimeout(frame,450));
+  frame();
+ }
+}
+
+/* down arrow */
+$("#downBtn").addEventListener("click",()=>{const h=$(".homewrap");window.scrollTo({top:h.offsetTop+h.offsetHeight-innerHeight,behavior:reduce?"auto":"smooth"})});
+
+/* lightbox */
+const lb=$("#lb");
+document.addEventListener("click",e=>{
+ const z=e.target.closest("[data-zoom]");
+ if(z){lb.querySelector("img").src=z.querySelector("img").src;lb.classList.add("open");return}
+ if(e.target.closest("#lb"))lb.classList.remove("open");
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){lb.classList.remove("open");top.classList.remove("open")}});
+$$("[data-zoom]").forEach(z=>{z.tabIndex=0;z.setAttribute("role","button");z.setAttribute("aria-label","Enlarge image");z.addEventListener("keydown",e=>{if(e.key==="Enter")z.click()})});
+
+$("#turnX").addEventListener("click",()=>$("#turn").classList.add("gone"));
+
+/* loader, then the zebra fades in */
+const ready=()=>document.body.classList.add("ready");
+if(reduce)ready();else{addEventListener("load",()=>setTimeout(ready,300));setTimeout(ready,2500)}
+}
+</script>
 </body>
 </html>
